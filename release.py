@@ -16,6 +16,10 @@ def verify(folder):
     for j in range(1,13):
         with ZipFile(folder/f'B{j:02}.pptx') as z:
             assert sum(bool(re.fullmatch(r'ppt/slides/slide\d+.xml',f)) for f in z.namelist())==8
+    for entry in P('preserved.sha256').read_text().splitlines():
+        digest,key=entry.split('  ',1)
+        file=P(key) if key=='bai.txt' else folder/P(key).relative_to(root)
+        assert sha256(file.read_bytes()).hexdigest()==digest,key
     print(folder,len(lines),'SHA-256 OK, 96 slides')
     return lines
 lines=verify(root)

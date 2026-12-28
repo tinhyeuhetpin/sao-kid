@@ -23,7 +23,10 @@ def click(text):button(text).click()
 def body():return p.inner_text('body')
 def goto(j):
  click('Xem lộ trình')
- p.get_by_role('button',name=re.compile(f'^{j:02} ·')).click()
+ if p.locator('.isle').count():
+  p.locator('.zone:visible,.pin:visible').nth(min((j-1)//3,3) if j<12 else 4).click()
+  p.locator('.destination').filter(has_text=f'B{j:02} ·').click()
+ else:p.get_by_role('button',name=re.compile(f'^{j:02} ·')).click()
  assert p.locator('h1').inner_text()==rows[j-1][0]
  assert p.evaluate('document.activeElement===document.querySelector("h1") && document.activeElement.getBoundingClientRect().bottom<=innerHeight')
 def inspect():
@@ -66,7 +69,7 @@ def matrix():
      file=('Ke-chuyen-%d.pptx' if j==10 else 'Bang-gia-%d.xlsx')%(5 if g else 3)
      assert 'Tap/'+file in links and 'Mau/'+file in links
      if w==390:
-      if j in [8,9]:p.locator('details').first.locator('summary').click()
+      if j in [8,9]:p.get_by_text('Mở lại bảng đã lưu từ buổi trước',exact=True).click()
       download('Tap/'+file)
     views+=1
   print(w,h,views,'OK',flush=True)
@@ -147,7 +150,7 @@ def adults():
  print('PASS adults, Tab, Enter, Space, Escape')
 with sync_playwright() as pl:
  b=pl.chromium.launch(executable_path=sys.argv[1])
- print(b.version,root)
+ print(b.version,root.name)
  new(root/'index.html');regression()
  new(root/'index.html');games();adults()
  p.set_viewport_size(dict(width=1366,height=768))
@@ -161,5 +164,6 @@ with sync_playwright() as pl:
   click(role);inspect();assert not p.locator('a').count()
  p.close()
  new(root/'index.html');matrix()
+ click('Xem lộ trình');click('Bản đồ');matrix()
  assert not errors,errors
  print('PASS offline, standalone, 200% CSS, no errors')

@@ -262,6 +262,41 @@ nav button{min-height:48px}
 @media(max-width:760px){.shortcuts button{flex:1 1 135px}.shortcuts button:last-child{flex-basis:100%}}
 @media(max-width:800px){.zones{grid-template-columns:repeat(6,1fr)}.zone{grid-column:span 2}.zone:nth-child(n+4){grid-column:span 3}.isle{height:150px}.stops h2{font-size:23px}}
 #region:focus-visible{outline:2px dashed #105bc4;border-radius:5px}
+.pilotShow header,.pilotShow footer{display:none}.pilotShow{padding-top:14px;font-size:20px}.pilotShow .wrap{max-width:1340px}
+.phasebar,.workbench,.bins,.ledger,.design{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.phasebar{grid-template-columns:repeat(4,1fr);gap:6px}
+.phasebar button[aria-current]{background:#105bc4;color:white}
+.workbench{grid-template-columns:minmax(0,1fr) 255px;align-items:start;gap:20px}
+.workbench .card{padding:20px}.coach button{width:100%;margin-bottom:10px;justify-content:start}
+.coach small{font-size:15px;display:block}.coach p,.ledger>div{padding:12px;background:#fff2ca;border-radius:16px}
+.challenge h2{font-size:clamp(24px,2vw,32px);line-height:1.24}.challenge .controls{border-top:1px solid #cbdef4;padding-top:15px;margin-top:16px;justify-content:end}
+.predict,.bins section{padding:16px;background:#e8f6ff;border-radius:18px;margin:10px 0}
+.predict{display:flex;align-items:center;gap:12px;font-size:19px}.predict img{width:100px;mix-blend-mode:multiply}.predict p{margin:0}
+.bins button,.bins small{display:block;width:100%;margin-top:8px}
+.bins section+section{background:#e1f8ed}
+#reply:not(:empty){margin-top:10px;border-radius:14px;padding:12px;color:#07534f;background:#d6f9ee;font-weight:700}
+.ledger td{padding:2px 5px}.ledger button{width:100%;padding:5px}.ledger .range{background:#caf5e5}
+.ledger td:not(.range){background:white}
+.ledger th{font-size:15px}.ledger>div{align-self:start}
+.challenge table{text-align:center}
+.design{align-items:center;margin-top:14px}.adjust{display:flex;flex-wrap:wrap;gap:8px}
+.bill{border-radius:16px;border:6px solid #ffbb42;background:#fff9de;padding:18px 5px;text-align:center;font:700 19px/1.3 var(--display);color:#bb9a6c}
+.bill strong{font-size:1.3em}.bill.dark{color:#123460}.bill.large{font-size:29px}.bill.mini{transform:scale(.59)}
+.milk{margin:10px auto;width:68px;height:86px;clip-path:polygon(0 25%,22% 0,82% 0,100% 25%,100% 100%,0 100%);color:#fff;background:linear-gradient(#2680cf 25%,#125aab 25% 36%,#2680cf 36% 85%,#125aab 85%);font-size:38px;line-height:112px}
+#taskFocus:focus{outline:none}
+.challengeLink{background:#006d67;color:white;border:none}
+.challengeLink:hover{background:#035852;color:white}
+@media(max-width:900px){
+.workbench{grid-template-columns:1fr;gap:0}.workbench .card{margin:10px 0;padding:14px}
+.coach{grid-row:1;display:flex;flex-wrap:wrap;gap:5px}.coach h2,.coach small{display:none}.coach button{font-size:14px;flex:1 1 110px;justify-content:center;padding:5px;margin:0}.coach p{order:6;width:100%;margin:0}
+.ledger,.design{grid-template-columns:1fr}.pilotTop button,.pilotTop select,.phasebar button,.challenge button{padding:7px;font-size:15px}
+.phasebar{grid-template-columns:1fr 1fr}.predict img{width:65px}.predict{font-size:17px}.bins{gap:6px}.bins section{padding:8px}.bins button{padding:4px;font-size:14px}
+.ledger>div{grid-row:1}.ledger p{margin:5px 0}
+}
+@media(max-width:760px){.lesson .title{margin-top:6px}.lesson .title h1{font-size:28px}.lesson .question,.lesson .task{font-size:16px;margin:5px 0 9px}.lesson .task{padding:9px}.lesson .step{margin:8px 0}.lesson .step h2{font-size:21px;line-height:1.25}.lesson .toolbar select{order:0}.lesson .toolbar{display:grid;grid-template-columns:1fr 1fr}.lesson .toolbar select{grid-column:1/-1;grid-row:2}.challengeLink{width:100%}}
+@media(max-width:480px){.pilotTop select{order:3;width:100%}.pilotTop .icon,.coach .icon{display:none}.pilotTop button{flex:1}.coach button{flex-basis:45%}.pilot h1,.pilotShow h1{font-size:29px}}
+@media(max-width:760px){.brand{min-height:48px}}
+.materials{margin:14px 0}.materials details{margin:0}.materials summary{margin:0}.pilotShow .challenge{padding:14px}.pilotShow h1{font-size:38px}.pilotShow .ledger td{padding:1px}.pilotShow .challenge h2{margin:6px 0}.pilotShow .card{margin:12px 0}
 </style></head>
 <body>
 <header><div class="wrap row"><button class="brand" onclick="render('home')" aria-label="Sao Kids về trang đầu">
@@ -549,8 +584,177 @@ function islandContent(){
  <div class="recent"><b>${state.started?'Đang học':'Bắt đầu'} · B${num(i)}</b><br>${data[i][0]} · Bước ${state.step+1}</div></section></div>`
 }
 
+// Bộ dữ kiện phục vụ đối chứng. Chỉ ba bài có mô phỏng.
+const pilots={
+ 2:{
+  story:'Sao cần cất tranh và thư vào Quay-Sao. Ngày mai, em vẫn phải tìm được bản gốc trong Tam.',
+  ask:'Cách nào giữ được tệp ở cả hai nơi?',
+  options:['Di chuyển','Sao chép'],correct:1,
+  hint:'Hãy nhìn lại Tam sau mỗi lần đặt tệp. Nếu bản gốc biến mất, thử Hoàn tác.',
+  demo:'Chọn tranh trong Tam → Sao chép → Quay-Sao. Với Creator, đặt tranh trong Anh và thư trong Thu. Kiểm tra cả hai nơi.',
+  office:['Thoát mô phỏng. Nhấn Windows + E, tìm hai tệp luyện trong Tam và tạo Quay-Sao bằng Ctrl + Shift + N.','Chọn từng tệp, nhấn Ctrl + C, mở thư mục đích rồi nhấn Ctrl + V.','Đóng cửa sổ, mở lại Tam và Quay-Sao. Chỉ cho bạn cả bản gốc và bản sao.'],
+  reflect:'Nếu ngày mai cần chép một bài nhạc tự thu sang thư mục khác, em kiểm tra thế nào để chắc bản gốc còn đó?'
+ },
+ 7:{
+  story:'Sao cộng tiền từ thứ Hai đến thứ Sáu. Ô B7 đang báo tổng 35.000 đ với công thức =SUM(B2:B5).',
+  ask:'Theo em, tổng này đã đủ cả năm ngày chưa?',
+  options:['Đã đủ','Còn thiếu một ngày'],correct:1,
+  hint:'Tìm thứ Sáu trong cột A rồi dò sang cột B cùng hàng.',
+  demo:'Dò từ B2 đến B6. B7 =SUM(B2:B6) được 45.000 đ. B8 là 100.000 đ. B9 =B8-B7 còn thiếu 55.000 đ.',
+  office:['Mở lại Bang-gia.xlsx của B07 trong Excel. Chọn trang Heo và kiểm tra B2 đến B6 với năm khoản đã cho.','Tại B7, nhập SUM đủ năm ngày. Nhập 100000 vào B8. Tính phần còn thiếu ở B9 bằng mục tiêu trừ tổng đã có.','Đổi B2 thành 25000. Đọc tổng và số còn thiếu rồi nhấn Ctrl + Z.','Về Quay, tính tổng tiền bán hàng. Lưu, đóng và mở lại để kiểm tra cả hai trang.'],
+  reflect:'Tuần sau có thêm khoản thứ Bảy ở B7 và ô tổng chuyển xuống B8. Em sửa vùng SUM thế nào để không cộng cả ô tổng?'
+ },
+ 10:{
+  story:'Bạn đứng ở cuối lớp chỉ có 5 giây để xem áp phích. Quầy bán Sữa theo từng hộp nhưng biển lại ghi tiền của cả đơn.',
+  ask:'Em sẽ lấy giá một hộp từ đâu?',
+  options:['C3 · Đơn giá','D3 · Thành tiền'],correct:0,
+  hint:'Đọc tên cột trong trang Quay. Đơn giá cho biết một hộp giá bao nhiêu. Dùng chữ đậm trên nền sáng và thử nhìn từ xa.',
+  demo:'Ở Quay, C3 là 10.000 đ cho mỗi hộp. D3 là tiền của hai hộp. Tăng cỡ chữ, chọn màu dễ phân biệt rồi hỏi bạn đọc được gì.',
+  office:['Mở Ap-phich.pptx trong PowerPoint. Dùng một trang, ghi Sữa và đơn giá từ C3 của trang Quay.','Chèn tranh em vẽ, để thoáng quanh giá. Cho bạn xem 5 giây rồi sửa một chi tiết.','Lưu PPTX, xuất PNG chỉ trang hiện tại. Đóng rồi mở Ap-phich.png để kiểm tra giá, hình và thông tin riêng.'],
+  reflect:'Nếu khách mua bốn hộp thay vì hai, em có sửa giá trên áp phích không? Hãy giải thích cho bạn.'
+ }
+}
+const phases=['Dự đoán','Thử trên web','Làm trên máy','Giải thích']
+const weekday=['Hai','Ba','Tư','Năm','Sáu']
+const initialMoney=[5000,10000,5000,15000,10000]
+const taskIndex=sites.map((name,i)=>({name,pilot:pilots[i]}))
+
+let trial
+const act=(label,code,active=false)=>btn(label,code,'',active?'primary':'','aria-pressed="'+active+'"')
+const cash=n=>n.toLocaleString('vi-VN')+' đ'
+function beginTrial(variant=false){
+ trial={phase:0,alt:variant,guide:false,model:false,office:0,msg:'',errors:0,guess:-1,
+  folders:[],source:-1,operation:'',original:[true,true],dest:['',''],history:[],safe:false,
+  end:5,changed:false,undone:false,large:false,dark:false,unit:false,mini:false}
+ render(presenting?'pilotShow':'pilot')
+}
+function refresh(msg='',target='taskFocus'){
+ trial.msg=msg
+ $('main').innerHTML=pilot()
+ const node=document.getElementById(target)
+ node.focus({preventScroll:true})
+ const r=node.getBoundingClientRect()
+ if(msg&&target.startsWith('cell'))document.getElementById('reply').scrollIntoView({block:'nearest'})
+ if(r.top<0||r.bottom>innerHeight)node.scrollIntoView({block:'center'})
+}
+function phase(n){
+ if(n<0||n>3)return
+ Object.assign(trial,{phase:n,guide:false,model:false})
+ refresh()
+}
+function guess(k){
+ trial.guess=k
+ const correct=k===pilots[state.i].correct
+ refresh((correct?'Em đã chọn một cách hợp lý. ':'Cùng kiểm tra lại nhé. ')+['Quan sát xem Tam còn bản gốc không.','Đếm các ngày mà công thức đã lấy.','So sánh tên cột C với cột D.'][[2,7,10].indexOf(state.i)])
+}
+function pilot(){
+ const {i,age}=state,t=trial,d=pilots[i],s=t.phase
+ const altStory={2:'Lần này hãy cất thư trước tranh. Giữ lại cả hai bản gốc trong Tam.',7:'Sao đổi khoản thứ Hai thành 2.000 đ. Công thức =SUM(B2:B5) chỉ hiện 32.000 đ.',10:'Đơn hàng tăng lên ba hộp Sữa. Sao đang ghi tiền cả ba hộp lên biển.'}
+ const intro=t.alt?altStory[i]:d.story
+ let content
+ if(!s){
+  content=`<div class="predict">${robot()}<p>${intro}</p></div><h2>${d.ask}</h2>
+  <div class="actions">${d.options.map((x,k)=>act(x,`guess(${k})`,t.guess===k)).join('')}</div>`
+ }else if(s===1)content=({2:warehouse,7:piggy,10:poster})[i]()
+ else if(s===2)content=realWork()
+ else content=`<h2>${d.reflect}</h2><p>Hãy chỉ vào sản phẩm thật và nói với bạn cách em kiểm tra.</p>
+ ${btn('Thử dữ kiện khác','beginTrial(!trial.alt)','star')}`
+ const hint=i===7&&s===1&&t.errors===1?'Thứ Sáu ở hàng nào?':d.hint
+ const demo=t.alt&&i===7?'B7 =SUM(B2:B6) được 42.000 đ. Mục tiêu 100.000 đ nên còn thiếu 58.000 đ.':t.alt&&i===10?d.demo.replace('hai hộp','ba hộp'):d.demo
+ return `<div class="row pilotTop">${goPage('Hướng dẫn V1.2',presenting?'show':'lesson','back')}
+ ${presenting?goPage('Thoát trình chiếu','teacher','back'):ageSelect()+mapBtn()}</div>
+ <div class="row"><h1>${sites[i]}</h1><b>B${num(i)} · ${group()}</b></div>
+ <div class="phasebar">${phases.map((x,k)=>btn((k+1)+' · '+x,`phase(${k})`,'','',k===s?'aria-current="step"':'')).join('')}</div>
+ <div class="workbench"><article class="card challenge">
+ <div id="taskFocus" tabindex="-1"><b class="tag">${phases[s]}${t.alt?' · Lượt mới':''}</b></div>
+ <div role="status" id="reply">${t.msg}</div>${content}
+ 
+ <div class="row controls">${s?btn('Quay lại',`phase(${s-1})`,'back'):''}
+ ${s<3?btn(phases[s+1]+icon('next'),`phase(${s+1})`,'','primary'):goPage('Trở về bài học',presenting?'show':'lesson','check','primary')}</div></article>
+ <aside class="card coach"><h2>Robot Sao</h2>
+ ${btn(t.guide?'Ẩn gợi ý':'Gợi ý','trial.guide=!trial.guide;refresh(trial.msg,"help")','star','','id="help"')}
+ ${t.guide?'<p>'+hint+'</p>':''}
+ ${btn(t.model?'Ẩn đáp án':presenting?'Thầy làm mẫu':'Xem mẫu','trial.model=!trial.model;refresh(trial.msg,"demo")','slide','','id="demo"')}
+ ${t.model?'<p>'+demo+'</p>':''}
+ ${btn('Đổi dữ kiện','beginTrial(!trial.alt)','doc')}
+ ${btn('Chơi lại','beginTrial(trial.alt)','back')}
+ <small>Em có thể chọn bất kỳ phần nào. Web chỉ mô phỏng, thầy sẽ xem bài trên máy.</small></aside></div>`
+}
+function realWork(){
+ const {i,age}=state,t=trial,steps=pilots[i].office,k=t.office
+ let text=steps[k]
+ if(i===2&&age&&k===0)text+=' Tạo thêm Anh và Thu bên trong Quay-Sao.'
+ if(i===2&&age&&k===1)text+=' Đưa tranh vào Anh và thư vào Thu.'
+ if(i===7&&k===0)text+=' '+amounts().map(cash).join(' · ')
+ if(i===7&&k===3)text+=' Dùng '+(age?'D2:D6':'D2:D4')+'.'
+ if(i===10&&age&&k===1)text+=' Tự dàn trang và nói lý do em sửa.'
+ return `<h2>${text}</h2>${i===7&&!single?'<details><summary>Bản trống dự phòng</summary>Chỉ tải khi mất bản đã làm. Lưu với tên khác để giữ tệp cũ. '+link('Tap/'+fileFor(i),'Tải bản trống')+'</details>':i===10?link('Tap/Ap-phich.pptx','Bài tập PowerPoint'):''}
+ <p>Việc ${k+1} / ${steps.length}</p><div class="actions">${k?btn('Việc trước','trial.office--;refresh()'):''}
+ ${k<steps.length-1?btn('Việc tiếp','trial.office++;refresh()','next','primary'):''}</div>`
+}
+const names=['Bien-hieu.png','Thu.txt']
+function placeFile(folder){
+ const t=trial,k=t.source
+ if(k<0||!t.operation)return refresh('Chọn tệp trong Tam và cách chép trước nhé.')
+ t.history.push({original:[...t.original],dest:[...t.dest]})
+ t.dest[k]=folder
+ const moved=t.operation==='move'
+ if(moved)t.original[k]=false
+ t.source=-1;t.operation=''
+ const correct=!state.age||folder===['Anh','Thu'][k]
+ refresh(moved?'Bản gốc đã rời Tam vì em chọn Di chuyển. Hoàn tác để lấy lại.':!correct?'Sai thư mục. Chọn lại bản gốc và đặt tranh vào Anh, thư vào Thu để sửa vị trí bản sao.':'Đúng chỗ! Tam vẫn còn bản gốc vì em chọn Sao chép.')
+}
+function undoFile(){
+ Object.assign(trial,trial.history.pop(),{source:-1,operation:''})
+ refresh('Đã hoàn tác. Kiểm tra lại hai nơi nhé.')
+}
+function warehouse(){
+ const t=trial,creator=state.age,folders=creator?['Anh','Thu']:['Quay-Sao']
+ const success=t.dest.every((x,j)=>x===folders[creator?j:0])&&t.original.every(Boolean)
+ const task=creator&&t.folders.length<2?'Tạo hai thư mục con để phân loại tranh và thư.':success?'Người lạ xin ảnh riêng để đổi quà. Em làm gì?':t.original.includes(false)?'Tìm lại bản gốc trong Tam.':t.source<0?'Chọn '+(t.alt?'thư rồi tranh':'tranh rồi thư')+' trong Tam.':!t.operation?'Em muốn làm gì với '+names[t.source]+'?':'Chọn nơi nhận trong Quay-Sao.'
+ return `<h2>${task}</h2><div class="bins"><section><b>${icon('folder')} Tam</b>
+ ${(t.alt?[1,0]:[0,1]).map(k=>t.original[k]?act(names[k],`trial.source=${k};trial.operation='';refresh()`,t.source===k):'<p>Đã chuyển '+names[k]+'</p>').join('')}</section>
+ <section><b>${icon('folder')} Quay-Sao</b>
+ ${folders.map(f=>creator&&!t.folders.includes(f)?btn('Tạo '+f,`trial.folders.push('${f}');refresh('Đã tạo thư mục ${f}.')`):`<div>${btn('Đặt vào '+f,`placeFile('${f}')`)}<small>${names.filter((_,j)=>t.dest[j]===f).join(', ')||'Trống'}</small></div>`).join('')}</section></div>
+ <div class="actions">${t.source>=0?act('Sao chép',"trial.operation='copy';refresh()",t.operation==='copy')+act('Di chuyển',"trial.operation='move';refresh()",t.operation==='move'):''}
+ ${t.history.length?btn('Hoàn tác','undoFile()','back'):''}</div>
+ ${success?btn('Gửi ảnh',"trial.safe=false;refresh('Ảnh có thể lộ nơi ở. Đừng gửi cho người lạ.')")+btn('Dừng và báo người lớn',"trial.safe=true;refresh('Đúng rồi! Em giữ ảnh riêng và nhờ người lớn tin cậy giúp.')"):'<small>Chọn tệp → chọn thao tác → chọn nơi nhận. Mỗi tệp có một vị trí nhận trong mô phỏng.</small>'}`
+}
+function amounts(){
+ const values=initialMoney.slice()
+ values[0]=trial.changed?25000:trial.alt?2000:5000
+ return values
+}
+function selectEnd(n){
+ trial.end=n
+ if(n!==6)trial.errors++
+ refresh(n===7?'B7 là ô tổng. Cộng chính nó sẽ tạo tham chiếu vòng.':n===6?'Đủ năm ngày! Công thức dừng trước ô tổng.':n===5?'Em bỏ sót một ngày. Thứ Sáu ở hàng nào?':'Vùng kết thúc quá sớm. Đếm lại năm ngày từ thứ Hai.','cell'+n)
+}
+function piggy(){
+ const t=trial,values=amounts(),sum=values.slice(0,t.end-1).reduce((x,y)=>x+y,0),ok=t.end===6
+ const ask=ok?(t.changed?'Đọc số tiền còn thiếu rồi hoàn tác.':t.undone?'Tổng đã trở về như cũ. Em giải thích được vì sao không?':'Nếu B2 thành 25.000 đ, em còn thiếu bao nhiêu?'):'Chọn ô cuối để cộng đủ năm ngày.'
+ return `<h2>${ask}</h2><div class="ledger"><table><tr><th>A · Ngày</th><th>B · Chọn ô cuối</th></tr>
+ ${[...weekday,'Tổng'].map((x,k)=>`<tr><td>${x}</td><td class="${k+2<=t.end?'range':''}">${btn('B'+(k+2)+' · '+(k===5?t.end===7?'Lỗi':cash(sum):cash(values[k])),`selectEnd(${k+2})`,'','',`id="cell${k+2}" aria-pressed="${t.end===k+2}"`)}${(t.errors>=2||t.guide)&&(k===0||k===4)?'<small>◆ '+(k?'Cuối':'Đầu')+'</small>':''}</td></tr>`).join('')}</table>
+ <div><code>=SUM(B2:B${t.end})</code><p>${t.changed?'Sau khi đổi':'Ban đầu'} · Tổng sai ${t.changed?cash(sum-values[4]):t.alt?'32.000 đ':'35.000 đ'} nếu dừng ở B5.</p>
+ <b>B8 · Mục tiêu 100.000 đ</b>
+ ${ok?`<p>B7 · Tổng đã có <strong>${cash(sum)}</strong></p><p>B9 · Còn thiếu <strong>${cash(100000-sum)}</strong></p>
+ ${btn(t.changed?'Hoàn tác':'Đổi B2',t.changed?"trial.changed=false;trial.undone=true;refresh('B2 đã trở lại giá trị đầu.')":"trial.changed=true;refresh('Tổng tăng, nên phần còn thiếu giảm cùng một lượng.')",'table')}`:'<p>Kiểm tra vùng cộng trước khi tính số còn thiếu.</p>'}</div></div>`
+}
+function poster(){
+ const t=trial,qty=t.alt?3:2
+ return `<h2>Chỉnh một chi tiết rồi thử đọc từ xa.</h2>
+ ${table([['A · Món','B · Hộp','C · Đơn giá','D · Thành tiền'],['Sữa',qty,'C3 · 10.000','D3 · '+cash(qty*10000)]])}
+ <div class="design"><div class="bill ${t.dark?'dark':''} ${t.large?'large':''} ${t.mini?'mini':''}">
+ <div class="milk" aria-hidden="true">✦</div><strong>SỮA</strong><div>${cash(t.unit?10000:qty*10000)} / hộp</div></div>
+ <div class="adjust">${act('Tương phản cao',"trial.dark=!trial.dark;refresh(trial.dark?'Nét đậm hơn trên nền sáng.':'Hãy thử so nét chữ với nền.')",t.dark)}
+ ${act('Chữ lớn',"trial.large=!trial.large;refresh('Kiểm tra giá có còn nằm trọn trong khung không.')",t.large)}
+ ${act('Giá C3',"trial.unit=true;refresh('C3 là giá mỗi hộp. Đối chiếu với bảng trước khi in.')",t.unit)}
+ ${act('Giá D3',"trial.unit=false;refresh('D3 là tiền của cả đơn. Em cần giá một hộp ở cột nào?')",!t.unit)}
+ ${act(t.mini?'Phóng lại':'Xem bản nhỏ',"trial.mini=!trial.mini;refresh('Nhờ bạn nhìn 5 giây, quay đi và đọc lại tên món cùng giá. Em sẽ sửa chi tiết nào?')",t.mini)}</div></div>`
+}
+
 const $=s=>document.querySelector(s)
-const btn=(label,action,k='',cls='',attr='')=>`<button class="${cls}" onclick="${action}" ${attr}>${icon(k)}${label}</button>`
+const btn=(label,action,k='',cls='',attr='')=>`<button class="${cls}" onclick="${action.replaceAll('"','&quot;')}" ${attr}>${icon(k)}${label}</button>`
 const link=(path,label,open=false)=>single?'':`<a href="${path}" ${open?'target="_blank" rel="noopener"':'download'}>${icon(open?'doc':'download')}${label}</a>`
 const num=i=>String(i+1).padStart(2,'0')
 const group=()=>state.age?'Creator':'Explorer'
@@ -564,7 +768,7 @@ const robot=()=>$('#robot').innerHTML
 const limit='Bản HTML rời dùng để học và luyện tập. Mở index.html trong bộ ZIP đã giải nén để dùng các tệp Office, PDF, ảnh và tài liệu gia đình.'
 let presenting=false,page='home',whole=false
 function ageSelect(){
- return `<select aria-label="Mức nhiệm vụ" onchange="state.age=this.selectedIndex;if(page==='teacher')state.i=document.getElementById('pick').selectedIndex;else save();render(page,'age')" id="age"><option>Explorer · 8–9 tuổi</option><option ${state.age?'selected':''}>Creator · 10–12 tuổi</option></select>`
+ return `<select aria-label="Mức nhiệm vụ" onchange="state.age=this.selectedIndex;if(page==='pilot'){save();beginTrial();return}if(page==='teacher')state.i=document.getElementById('pick').selectedIndex;else save();render(page,'age')" id="age"><option>Explorer · 8–9 tuổi</option><option ${state.age?'selected':''}>Creator · 10–12 tuổi</option></select>`
 }
 function progress(){
  return `<div class="row"><b>Tiến độ của em</b><strong>${state.done.length}/12 buổi</strong></div><progress aria-label="Tiến độ tự đánh dấu" max="12" value="${state.done.length}"></progress>`
@@ -610,12 +814,13 @@ function lesson(){
  const {i,step,done,age}=state,d=data[i],file=fileFor(i),again=i===7||i===8
  return `<div class="row toolbar">${presenting?goPage('Thoát trình chiếu','teacher','back')+'← → chuyển bước · Esc thoát':mapBtn()+ageSelect()+labBtn()}</div>
  <div class="row title"><div><b>Buổi ${num(i)} · ${stages[stage(i)]}</b><h1>${d[0]}</h1></div>${robot()}</div>
+ ${taskIndex[i].pilot?btn("Thử nhiệm vụ · "+sites[i],"beginTrial()",symbols[i],"challengeLink"):""}
  <p class="question">${d[1]}</p>
  <div class="row"><strong>${icon('folder')} ${products[i]} · ${i<2?'Tam / ':''}${d[11]}</strong>
- ${presenting?'':btn(whole?'Xem từng bước':'Xem toàn bài','whole=!whole;render(page)')}</div>
+</div>
  <p class="task"><b>${group()}</b> · ${d[6+age]}${[6,8].includes(i)?" Xem dữ liệu ở trang The bai.":""}</p>
- ${file&&!presenting&&!single?(again?'<details><summary>Mở lại bảng đã lưu từ buổi trước</summary>Chỉ tải nếu cần làm lại. Lưu với tên khác để giữ bài cũ. '+link('Tap/'+file,'Bản trống dự phòng')+'</details>':link('Tap/'+file,'Tải bài tập · '+file)):''}
  ${whole?[0,1,2].map(stepCard).join(''):stepCard(step)}
+<div class="row materials"> ${file&&!presenting&&!single?(again?'<details><summary>Mở lại bảng đã lưu từ buổi trước</summary>Chỉ tải nếu cần làm lại. Lưu với tên khác để giữ bài cũ. '+link('Tap/'+file,'Bản trống dự phòng')+'</details>':link('Tap/'+file,'Tải bài tập · '+file)):''} ${presenting?'':btn(whole?'Xem từng bước':'Xem toàn bài','whole=!whole;render(page)')}</div>
  ${whole?'':`<div class="row">${btn('Bước trước',`move(${i},${step-1})`,'back','',step?'':'disabled')}${step<2?btn('Bước tiếp'+icon('next'),`move(${i},${step+1})`,'','primary'):btn('Tự kiểm tra',"document.getElementById('review').focus()",'check','primary')}</div>`}
  <section class="card review"><h2 id="review" tabindex="-1">Em tự kiểm tra</h2>${d[8]}
  <details><summary>Đối chiếu đáp án mẫu</summary>${d[10]} ${file?link('Mau/'+file,'Tải mẫu '+file):''}</details>
@@ -651,9 +856,10 @@ function startShow(){
 }
 function render(p,focus){
  useKey=null
- if((page==='teacher'||presenting)&&!['teacher','show','recap'].includes(p))state=previous
+ if((page==='teacher'||presenting)&&!['teacher','show','recap','pilotShow'].includes(p))state=previous
  if(p==='teacher'&&page!=='teacher'&&!presenting){previous=state;state=JSON.parse(JSON.stringify(state));state.done=[];state.stepsByLesson.fill(0);state.step=0}
- presenting=p==='show'||p==='recap'
+ presenting=['show','recap','pilotShow'].includes(p)
+ if(!['pilot','pilotShow'].includes(p))trial=null
  if(p!=='lesson')whole=false
  page=p
  document.body.className=p
@@ -662,7 +868,7 @@ function render(p,focus){
    return btn(x,`render('${dest}')`,['user','slide','heart'][j],'',([ 'teacher','parents'].includes(p)?p:'home')===dest?'aria-current="page"':'')
  }).join('')
  $('#notice').textContent=guest?'Máy chung · Không lưu. Tải lại để trở về phiên trước.':warning
- $('main').innerHTML=({home,lesson,map:route,lab,teacher,parents,show:lesson,summary,recap})[p]()
+ $('main').innerHTML=({home,lesson,map:route,lab,teacher,parents,show:lesson,summary,recap,pilot,pilotShow:pilot})[p]()
  $('footer').textContent=(single?limit+' ':'')+'Sao Kids · V1.3-pilot · '+(guest?'Phiên tạm thời':'Tiến độ tự đánh dấu trên trình duyệt này')
  $('#live').textContent=presenting?'':state.done.length+'/12 buổi đã đánh dấu'
  const target=focus?$('#'+focus):$('h1')
@@ -679,6 +885,7 @@ document.addEventListener('keydown',e=>{
  }
  if(!presenting||!['ArrowLeft','ArrowRight'].includes(e.key))return
  e.preventDefault()
+ if(page==='pilotShow'){phase(trial.phase+(e.key==='ArrowRight'?1:-1));return}
  if(page==='recap'){if(e.key==='ArrowLeft')move(11,2);return}
  const pos=state.i*3+state.step+(e.key==='ArrowRight'?1:-1)
  if(pos>=0&&pos<=36)move(Math.floor(pos/3),pos%3)

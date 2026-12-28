@@ -54,3 +54,7 @@ Lần này đã kiểm tra origin, main trùng SHA nghiên cứu, cây làm vi�
 ## 28/12/2026 · WEB-002B · Đảo Hội Chợ và danh sách song song
 
 SHA A từ xa đã khớp 8a869db8c6cff25fba62cf450ef186ff7f7ba7ee. Dùng nguyên ảnh được giao, nút HTML theo tỷ lệ, năm vùng cắt bằng CSS và 12 SVG. Danh sách mặc định, có thể đổi và lưu lựa chọn. test_b.py đạt 5 khu và 12 bài ở từng khổ 390×844 và 1366×768, phím Enter, focus, giảm chuyển động và tải lại hai chế độ. Đã xem ảnh và chia lại hàng nút trên màn hẹp, thu gọn cảnh di động. Chưa đo tốc độ tìm bài của học sinh.
+
+## 28/12/2026 · WEB-002C · Ba nhiệm vụ dạy thử
+
+SHA B từ xa đã khớp 892b61d5c3703a394afcab497fdaad7a471c418e. Tách dữ kiện, thêm Kho hạt giống, Nhà heo đất, Xưởng áp phích và chức năng thầy làm mẫu. Giữ hướng dẫn cũ, mặc định danh sách. Đã tự xem ảnh và sửa thao tác hoàn tác, gợi ý, tiêu đề trên điện thoại và logo khi phóng lớn. Đã chạy 336 lượt ma trận ở mỗi bản nguồn và giải nén, 144 trạng thái bước, các luồng nhiệm vụ và đối chiếu 47 + 15 tệp. Xem docs/WEB-002/C.md. Dừng trước D để thầy dùng phiếu trống trong PILOT.md. Không có kết quả học sinh thật. Xem commit của mục này trong Git và COMMITS.txt đi kèm QA.

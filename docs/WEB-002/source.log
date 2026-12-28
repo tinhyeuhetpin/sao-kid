@@ -1,0 +1,22 @@
+159.0.8154.113 hoc-lieu
+PASS storage, summary, migration, shared, reset
+PASS 6 activities
+PASS adults, Tab, Enter, Space, Escape
+PASS 6 activities
+360 800 24 OK
+390 844 48 OK
+768 1024 72 OK
+1366 768 96 OK
+1920 1080 120 OK
+375 800 144 OK
+1280 800 168 OK
+PASS matrix 168
+360 800 24 OK
+390 844 48 OK
+768 1024 72 OK
+1366 768 96 OK
+1920 1080 120 OK
+375 800 144 OK
+1280 800 168 OK
+PASS matrix 168
+PASS offline, standalone, 200% CSS, no errors

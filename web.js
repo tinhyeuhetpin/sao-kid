@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s)
-const btn=(label,action,k='',cls='',attr='')=>`<button class="${cls}" onclick="${action}" ${attr}>${icon(k)}${label}</button>`
+const btn=(label,action,k='',cls='',attr='')=>`<button class="${cls}" onclick="${action.replaceAll('"','&quot;')}" ${attr}>${icon(k)}${label}</button>`
 const link=(path,label,open=false)=>single?'':`<a href="${path}" ${open?'target="_blank" rel="noopener"':'download'}>${icon(open?'doc':'download')}${label}</a>`
 const num=i=>String(i+1).padStart(2,'0')
 const group=()=>state.age?'Creator':'Explorer'
@@ -13,7 +13,7 @@ const robot=()=>$('#robot').innerHTML
 const limit='Bản HTML rời dùng để học và luyện tập. Mở index.html trong bộ ZIP đã giải nén để dùng các tệp Office, PDF, ảnh và tài liệu gia đình.'
 let presenting=false,page='home',whole=false
 function ageSelect(){
- return `<select aria-label="Mức nhiệm vụ" onchange="state.age=this.selectedIndex;if(page==='teacher')state.i=document.getElementById('pick').selectedIndex;else save();render(page,'age')" id="age"><option>Explorer · 8–9 tuổi</option><option ${state.age?'selected':''}>Creator · 10–12 tuổi</option></select>`
+ return `<select aria-label="Mức nhiệm vụ" onchange="state.age=this.selectedIndex;if(page==='pilot'){save();beginTrial();return}if(page==='teacher')state.i=document.getElementById('pick').selectedIndex;else save();render(page,'age')" id="age"><option>Explorer · 8–9 tuổi</option><option ${state.age?'selected':''}>Creator · 10–12 tuổi</option></select>`
 }
 function progress(){
  return `<div class="row"><b>Tiến độ của em</b><strong>${state.done.length}/12 buổi</strong></div><progress aria-label="Tiến độ tự đánh dấu" max="12" value="${state.done.length}"></progress>`
@@ -59,12 +59,13 @@ function lesson(){
  const {i,step,done,age}=state,d=data[i],file=fileFor(i),again=i===7||i===8
  return `<div class="row toolbar">${presenting?goPage('Thoát trình chiếu','teacher','back')+'← → chuyển bước · Esc thoát':mapBtn()+ageSelect()+labBtn()}</div>
  <div class="row title"><div><b>Buổi ${num(i)} · ${stages[stage(i)]}</b><h1>${d[0]}</h1></div>${robot()}</div>
+ ${taskIndex[i].pilot?btn("Thử nhiệm vụ · "+sites[i],"beginTrial()",symbols[i],"challengeLink"):""}
  <p class="question">${d[1]}</p>
  <div class="row"><strong>${icon('folder')} ${products[i]} · ${i<2?'Tam / ':''}${d[11]}</strong>
- ${presenting?'':btn(whole?'Xem từng bước':'Xem toàn bài','whole=!whole;render(page)')}</div>
+</div>
  <p class="task"><b>${group()}</b> · ${d[6+age]}${[6,8].includes(i)?" Xem dữ liệu ở trang The bai.":""}</p>
- ${file&&!presenting&&!single?(again?'<details><summary>Mở lại bảng đã lưu từ buổi trước</summary>Chỉ tải nếu cần làm lại. Lưu với tên khác để giữ bài cũ. '+link('Tap/'+file,'Bản trống dự phòng')+'</details>':link('Tap/'+file,'Tải bài tập · '+file)):''}
  ${whole?[0,1,2].map(stepCard).join(''):stepCard(step)}
+<div class="row materials"> ${file&&!presenting&&!single?(again?'<details><summary>Mở lại bảng đã lưu từ buổi trước</summary>Chỉ tải nếu cần làm lại. Lưu với tên khác để giữ bài cũ. '+link('Tap/'+file,'Bản trống dự phòng')+'</details>':link('Tap/'+file,'Tải bài tập · '+file)):''} ${presenting?'':btn(whole?'Xem từng bước':'Xem toàn bài','whole=!whole;render(page)')}</div>
  ${whole?'':`<div class="row">${btn('Bước trước',`move(${i},${step-1})`,'back','',step?'':'disabled')}${step<2?btn('Bước tiếp'+icon('next'),`move(${i},${step+1})`,'','primary'):btn('Tự kiểm tra',"document.getElementById('review').focus()",'check','primary')}</div>`}
  <section class="card review"><h2 id="review" tabindex="-1">Em tự kiểm tra</h2>${d[8]}
  <details><summary>Đối chiếu đáp án mẫu</summary>${d[10]} ${file?link('Mau/'+file,'Tải mẫu '+file):''}</details>
@@ -100,9 +101,10 @@ function startShow(){
 }
 function render(p,focus){
  useKey=null
- if((page==='teacher'||presenting)&&!['teacher','show','recap'].includes(p))state=previous
+ if((page==='teacher'||presenting)&&!['teacher','show','recap','pilotShow'].includes(p))state=previous
  if(p==='teacher'&&page!=='teacher'&&!presenting){previous=state;state=JSON.parse(JSON.stringify(state));state.done=[];state.stepsByLesson.fill(0);state.step=0}
- presenting=p==='show'||p==='recap'
+ presenting=['show','recap','pilotShow'].includes(p)
+ if(!['pilot','pilotShow'].includes(p))trial=null
  if(p!=='lesson')whole=false
  page=p
  document.body.className=p
@@ -111,7 +113,7 @@ function render(p,focus){
    return btn(x,`render('${dest}')`,['user','slide','heart'][j],'',([ 'teacher','parents'].includes(p)?p:'home')===dest?'aria-current="page"':'')
  }).join('')
  $('#notice').textContent=guest?'Máy chung · Không lưu. Tải lại để trở về phiên trước.':warning
- $('main').innerHTML=({home,lesson,map:route,lab,teacher,parents,show:lesson,summary,recap})[p]()
+ $('main').innerHTML=({home,lesson,map:route,lab,teacher,parents,show:lesson,summary,recap,pilot,pilotShow:pilot})[p]()
  $('footer').textContent=(single?limit+' ':'')+'Sao Kids · V1.3-pilot · '+(guest?'Phiên tạm thời':'Tiến độ tự đánh dấu trên trình duyệt này')
  $('#live').textContent=presenting?'':state.done.length+'/12 buổi đã đánh dấu'
  const target=focus?$('#'+focus):$('h1')
@@ -128,6 +130,7 @@ document.addEventListener('keydown',e=>{
  }
  if(!presenting||!['ArrowLeft','ArrowRight'].includes(e.key))return
  e.preventDefault()
+ if(page==='pilotShow'){phase(trial.phase+(e.key==='ArrowRight'?1:-1));return}
  if(page==='recap'){if(e.key==='ArrowLeft')move(11,2);return}
  const pos=state.i*3+state.step+(e.key==='ArrowRight'?1:-1)
  if(pos>=0&&pos<=36)move(Math.floor(pos/3),pos%3)

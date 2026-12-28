@@ -21,9 +21,9 @@ from shutil import copyfile
 copyfile('docs/WEB-002/Dao-Hoi-Cho.png',root/'Dao-Hoi-Cho.png')
 for single in [False,True]:
     fonts=re.sub(r'url\(\./files/([\w.-]+)\)',lambda m:'url('+asset('fonts/'+m[1],single)+')',read('fonts.css'))
-    values={'DOWNLOADS':'' if single else '<script src=downloads.js></script>','LAND':asset('Dao-Hoi-Cho.png',single),'CSS':fonts+read('web.css')+read('island.css'),'ROBOT':asset('Robot-Sao.png',single),
+    values={'DOWNLOADS':'' if single else '<script src=downloads.js></script>','LAND':asset('Dao-Hoi-Cho.png',single),'CSS':fonts+read('web.css')+read('island.css')+read('pilot.css'),'ROBOT':asset('Robot-Sao.png',single),
             'DATA':json.dumps(rows,ensure_ascii=False).replace('<',r'\u003c'),
-            'SINGLE':json.dumps(single),'JS':'\n'.join(read(f+'.js') for f in ('progress','examples','games','island','web'))}
+            'SINGLE':json.dumps(single),'JS':'\n'.join(read(f+'.js') for f in ('progress','examples','games','island','missions','pilot','web'))}
     if sorted(re.findall(r'@@(\w+)@@',template))!=sorted(values): raise ValueError('Sai vị trí chèn')
     html=re.sub(r'@@(\w+)@@',lambda m:values[m[1]],template)
     if single:

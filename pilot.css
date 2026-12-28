@@ -1,0 +1,35 @@
+.pilotShow header,.pilotShow footer{display:none}.pilotShow{padding-top:14px;font-size:20px}.pilotShow .wrap{max-width:1340px}
+.phasebar,.workbench,.bins,.ledger,.design{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.phasebar{grid-template-columns:repeat(4,1fr);gap:6px}
+.phasebar button[aria-current]{background:#105bc4;color:white}
+.workbench{grid-template-columns:minmax(0,1fr) 255px;align-items:start;gap:20px}
+.workbench .card{padding:20px}.coach button{width:100%;margin-bottom:10px;justify-content:start}
+.coach small{font-size:15px;display:block}.coach p,.ledger>div{padding:12px;background:#fff2ca;border-radius:16px}
+.challenge h2{font-size:clamp(24px,2vw,32px);line-height:1.24}.challenge .controls{border-top:1px solid #cbdef4;padding-top:15px;margin-top:16px;justify-content:end}
+.predict,.bins section{padding:16px;background:#e8f6ff;border-radius:18px;margin:10px 0}
+.predict{display:flex;align-items:center;gap:12px;font-size:19px}.predict img{width:100px;mix-blend-mode:multiply}.predict p{margin:0}
+.bins button,.bins small{display:block;width:100%;margin-top:8px}
+.bins section+section{background:#e1f8ed}
+#reply:not(:empty){margin-top:10px;border-radius:14px;padding:12px;color:#07534f;background:#d6f9ee;font-weight:700}
+.ledger td{padding:2px 5px}.ledger button{width:100%;padding:5px}.ledger .range{background:#caf5e5}
+.ledger td:not(.range){background:white}
+.ledger th{font-size:15px}.ledger>div{align-self:start}
+.challenge table{text-align:center}
+.design{align-items:center;margin-top:14px}.adjust{display:flex;flex-wrap:wrap;gap:8px}
+.bill{border-radius:16px;border:6px solid #ffbb42;background:#fff9de;padding:18px 5px;text-align:center;font:700 19px/1.3 var(--display);color:#bb9a6c}
+.bill strong{font-size:1.3em}.bill.dark{color:#123460}.bill.large{font-size:29px}.bill.mini{transform:scale(.59)}
+.milk{margin:10px auto;width:68px;height:86px;clip-path:polygon(0 25%,22% 0,82% 0,100% 25%,100% 100%,0 100%);color:#fff;background:linear-gradient(#2680cf 25%,#125aab 25% 36%,#2680cf 36% 85%,#125aab 85%);font-size:38px;line-height:112px}
+#taskFocus:focus{outline:none}
+.challengeLink{background:#006d67;color:white;border:none}
+.challengeLink:hover{background:#035852;color:white}
+@media(max-width:900px){
+.workbench{grid-template-columns:1fr;gap:0}.workbench .card{margin:10px 0;padding:14px}
+.coach{grid-row:1;display:flex;flex-wrap:wrap;gap:5px}.coach h2,.coach small{display:none}.coach button{font-size:14px;flex:1 1 110px;justify-content:center;padding:5px;margin:0}.coach p{order:6;width:100%;margin:0}
+.ledger,.design{grid-template-columns:1fr}.pilotTop button,.pilotTop select,.phasebar button,.challenge button{padding:7px;font-size:15px}
+.phasebar{grid-template-columns:1fr 1fr}.predict img{width:65px}.predict{font-size:17px}.bins{gap:6px}.bins section{padding:8px}.bins button{padding:4px;font-size:14px}
+.ledger>div{grid-row:1}.ledger p{margin:5px 0}
+}
+@media(max-width:760px){.lesson .title{margin-top:6px}.lesson .title h1{font-size:28px}.lesson .question,.lesson .task{font-size:16px;margin:5px 0 9px}.lesson .task{padding:9px}.lesson .step{margin:8px 0}.lesson .step h2{font-size:21px;line-height:1.25}.lesson .toolbar select{order:0}.lesson .toolbar{display:grid;grid-template-columns:1fr 1fr}.lesson .toolbar select{grid-column:1/-1;grid-row:2}.challengeLink{width:100%}}
+@media(max-width:480px){.pilotTop select{order:3;width:100%}.pilotTop .icon,.coach .icon{display:none}.pilotTop button{flex:1}.coach button{flex-basis:45%}.pilot h1,.pilotShow h1{font-size:29px}}
+@media(max-width:760px){.brand{min-height:48px}}
+.materials{margin:14px 0}.materials details{margin:0}.materials summary{margin:0}.pilotShow .challenge{padding:14px}.pilotShow h1{font-size:38px}.pilotShow .ledger td{padding:1px}.pilotShow .challenge h2{margin:6px 0}.pilotShow .card{margin:12px 0}

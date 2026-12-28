@@ -1,7 +1,13 @@
-SAO KIDS • EM LÀM CHỦ MÁY TÍNH • 1.2-web
+SAO KIDS • EM LÀM CHỦ MÁY TÍNH • 1.3-pilot
 Giải nén toàn bộ. Mở index.html bằng Chrome hoặc Edge, không cần Internet.
 Chọn mức nhiệm vụ rồi Bắt đầu hoặc Tiếp tục. Trên máy chung, chọn Học trên máy chung trước khi đổi mức. Tải lại để rời phiên tạm. Góc Giáo viên có trình chiếu và slide.
-Giữ nguyên tên thư mục Tap, fonts và Mau cạnh index.html.
+Giữ nguyên thư mục Tap, fonts, Mau và toàn bộ tệp cạnh index.html, kể cả downloads.js và Dao-Hoi-Cho.png.
+
+THỬ NGHIỆM V1.3
+Xem lộ trình mở danh sách mặc định. Khám phá đảo mở năm khu có nút chọn bài. Có thể chuyển lại Danh sách bất cứ lúc nào.
+Trong B03, B08 và B11, chọn Thử nhiệm vụ để dự đoán, luyện trên web rồi thực hành thật. Hướng dẫn V1.2 quay về bài đối chứng.
+Khi chiếu, thầy dùng nút Thầy làm mẫu và Ẩn đáp án. Hãy để học sinh dự đoán trước. Mũi tên chuyển phần, Esc thoát.
+Web nhớ bước hướng dẫn của từng buổi. Các lựa chọn trong mô phỏng chỉ tồn tại trong lượt thử. Không dùng số dấu làm kết quả học tập.
 
 TRƯỚC LỚP
 1. Kiểm tra chuột, Paint, Notepad, bộ gõ Telex và Office. Thử lưu tệp trên máy lớp.
