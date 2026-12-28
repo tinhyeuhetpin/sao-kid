@@ -48,6 +48,14 @@ function picture(){
  <g transform="rotate(32 193 90)" stroke="#194786" stroke-width="3"><rect x="181" y="18" width="24" height="97" rx="10" fill="#ffbe26"/><path fill="#d4ebff" d="M181 99h24v19h-24z"/><path fill="#1671ec" d="M181 118h24q11 29-20 41 6-10-4-20-5-9 0-21Z"/></g>
  <path fill="#ffb614" d="M20 74l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM224 113l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></svg>`
 }
+const stepHints={
+ 6:['Dòng 1 là tên trường. Bánh ở dòng 2.','Bấm D2, gõ dấu bằng rồi chọn B2, gõ * và chọn C2.','Nhìn số dòng sau chữ B và C khi kéo xuống.'],
+ 7:['Bắt đầu ở B2. Đếm một ô cho mỗi ngày từ Hai tới Sáu.','Kiểm tra ngày cuối trong vùng SUM. Tiền còn thiếu bằng mục tiêu trừ tổng đã có.','Hoàn tác bằng Ctrl+Z trước khi trở về trang Quay để cộng tiền bán hàng.']
+}
+function sheetExample(s,n){
+ const rows=[['Món','Số lượng','Đơn giá','Thành tiền'],...goods.slice(0,n).map((x,j)=>[x,[3,2,1,2,4][j],[5000,10000,4000,6000,3000][j],[15000,20000,4000,12000,12000][j]])]
+ return '<table class="excel"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>'+rows.map((r,y)=>'<tr><th>'+(y+1)+'</th>'+r.map((v,x)=>`<td class="${[y===0,y===1&&x>0,x===3&&y>0][s]?'selected':''}">${v}</td>`).join('')+'</tr>').join('')+'</table><code>'+['A1:D1 · Tên cột','D2 =B2*C2',`D2 → D${n+1}`][s]+'</code>'
+}
 function example(i,s){
  const g=state.age,n=g?5:3
  switch(i){
@@ -57,8 +65,8 @@ function example(i,s){
  case 3:return '<div class="paper"><center><b>Quầy Bánh Sao</b></center>Quầy em có bánh giòn. Em thích mùi bơ thơm.</div>'
  case 4:return '<div class="invite">Mời bạn ghé Quầy Bánh Sao<br>'+picture()+'<b>9 giờ • Sân Mây</b></div>'
  case 5:return table([['Ca','Việc','Bạn'],['1','Mở quầy','Mây'],['2','Bán hàng','Sóc'],...(g?[['3','Kiểm hàng','Na']]:[]),[g?4:3,'Dọn','Bắp']].map(r=>r.slice(0,g?3:2)))
- case 6:return table([['A','B','C','D'],...goods.slice(0,n).map((x,j)=>[x,[3,2,1,2,4][j],[5000,10000,4000,6000,3000][j],[15000,20000,4000,12000,12000][j]])])+'<code>D2 =B2*C2</code>'
- case 7:return table([['Ô','Khoản','Số tiền (đ)'],...['Hai','Ba','Tư','Năm','Sáu','Tổng','Mục tiêu','Còn thiếu'].slice(0,s?8:5).map((x,j)=>['B'+(j+2),x,[s===2?'25.000':'5.000','10.000','5.000','15.000','10.000',s===2?'65.000':'45.000','100000',s===2?'35.000':'55.000'][j]])])+ (s===2?`Trước khi hoàn tác<br><code>Quay · =SUM(D2:D${n+1})</code>`:'')
+ case 6:return sheetExample(s,n)
+ case 7:return table([['Ô','Khoản','Số tiền (đ)'],...['Hai','Ba','Tư','Năm','Sáu','Tổng đã có','Mục tiêu','Còn thiếu'].slice(0,s?8:5).map((x,j)=>['B'+(j+2),x,[s===2?'25.000':'5.000','10.000','5.000','15.000','10.000',s===2?'65.000':'45.000','100.000',s===2?'35.000':'55.000'][j]])])+ (s===2?`Trước khi đổi, tổng 45.000 đ, thiếu 55.000 đ. Hoàn tác rồi về Quay.<br><code>Quay · =SUM(D2:D${n+1})</code>`:'')
  case 8:return table([['Món','Số phiếu'],...goods.slice(0,n).map((x,j)=>[x,votes[j]])])+'Món được yêu thích<div class="chart">'+goods.slice(0,n).map((x,j)=>`<div><b style="height:${votes[j]*7}px">${votes[j]}</b>${x}</div>`).join('')+'</div>'
  case 9:return ['Quầy Bánh Sao','🥛 Sữa','10.000 đ / hộp','Biểu đồ phiếu bầu','Mời bạn ghé quầy!'].slice(0,n).map((x,j)=>`<div class="slide">${j+1} · ${x}</div>`).join('')
  case 10:return '<div class="invite"><b>QUẦY BÁNH SAO</b><br>🥛 Sữa<h2>10.000 đ / hộp</h2></div>'

@@ -20,11 +20,11 @@ def verify(folder):
     return lines
 lines=verify(root)
 P('sau.sha256').write_text('\n'.join(lines)+'\n',encoding='utf8')
-target=P('../Sao-Kids-Web-1.2.zip')
+target=P('../Sao-Kids-Web-1.3-pilot.zip')
 with ZipFile(target,'w',ZIP_DEFLATED) as z:
     for f in sorted(root.rglob('*')):
         if f.is_file():z.write(f,f.relative_to(root))
-dest=P('../Kiểm thử bản 1.2')
+dest=P('../Kiểm thử bản 1.3-pilot')
 with ZipFile(target) as z:
     assert z.testzip() is None and 'index.html' in z.namelist()
     print(len(z.namelist()),'files')

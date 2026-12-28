@@ -1,6 +1,6 @@
 const games=['Bắt sao','Bàn phím','Gõ có dấu','Đố vui','Tính tiền','Phiếu bầu']
 const gameIcons=['mouse','keys','doc','star','table','chart']
-const embedded={'0-0':0,'1-0':1,'1-1':2,'2-2':3,'6-1':4,'7-2':4,'8-2':5}
+const embedded={'0-0':0,'1-0':1,'1-1':2,'2-2':3,'6-1':4,'8-2':5}
 const questions=[
  ['Người lạ xin ảnh riêng. Em sẽ làm gì?','Dừng và báo người lớn','Gửi ngay','Ảnh có thể để lộ thông tin riêng.'],
  ['Phím nào giúp hoàn tác?','Ctrl + Z','Ctrl + S','Ctrl + Z hủy thao tác vừa làm.'],

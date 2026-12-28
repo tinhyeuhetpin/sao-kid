@@ -26,7 +26,7 @@ for single in [False,True]:
     html=re.sub(r'@@(\w+)@@',lambda m:values[m[1]],template)
     if single:
         html=html.replace('</head>','<style>/*\n'+'\n'.join(read(p) for p in sorted((root/'fonts').glob('*LICENSE.txt')))+'\n*/</style></head>')
-    out=P('../Sao-Kids-Web-1.2.html') if single else root/'index.html'
+    out=P('../Sao-Kids-Web-1.3-pilot.html') if single else root/'index.html'
     out.write_text(html,encoding='utf8',newline='\n')
     print(out,out.stat().st_size)
 # Trên file://, Chromium có thể mở PDF, TXT, ảnh trong tab dù có download.

@@ -1,5 +1,5 @@
 const storageKey='saokids2'
-const fresh=()=>({version:2,age:0,i:0,step:0,done:[],started:false})
+const fresh=()=>({version:3,stepsByLesson:Array(12).fill(0),age:0,i:0,step:0,done:[],started:false})
 let state=fresh(), guest=false, warning='', canSave=true
 const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
 function save(){
@@ -29,17 +29,24 @@ function readProgress(){
       const next=data.findIndex((_,j)=>!done.includes(j))
       state={...fresh(),done,i:next<0?11:next,started:!!done.length}
     }else{
-      if(obj.version!==2||!valid(obj.i,12)||!valid(obj.step,3)||!valid(obj.age,2)||typeof obj.started!=='boolean')throw Error()
-      state={version:2,i:obj.i,age:obj.age,step:obj.step,started:obj.started,done}
+      if(![2,3].includes(obj.version)||!valid(obj.i,12)||!valid(obj.step,3)||!valid(obj.age,2)||typeof obj.started!=='boolean')throw Error()
+      state={...fresh(),i:obj.i,age:obj.age,step:obj.step,started:obj.started,done}
+      if(obj.version===3){
+        const steps=obj.stepsByLesson
+        if(!Array.isArray(steps)||steps.length!==12||!steps.every(n=>valid(n,3)))warning='Một số bước bị lỗi. Em vẫn còn các dấu đã lưu.'
+        else state.stepsByLesson=steps.slice()
+      }
+      state.stepsByLesson[state.i]=state.step
     }
     if(list.length!==done.length)warning='Đã giữ các dấu hợp lệ và bỏ mục trùng hoặc sai.'
-    if(old||warning)save()
+    if(old||warning||obj.version===2)save()
   }catch{warning='Không đọc được tiến độ cũ. Em có thể học lại và lưu tiến độ mới.'}
 }
-function move(i,step=0){
-  if(i===12)return render('summary')
+function move(i,step=presenting?0:state.stepsByLesson[i]){
+  if(i===12)return render(presenting?'recap':'summary')
   if(!valid(i,12)||!valid(step,3))return
   const same=(page==="lesson"||presenting)&&state.i===i&&state.step!==step
+  if(!presenting)state.stepsByLesson[i]=step
   Object.assign(state,{i,step,started:true})
   save()
   render(presenting?'show':'lesson',same&&!presenting?'current-step':null)

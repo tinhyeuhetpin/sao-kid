@@ -4,7 +4,7 @@ from pathlib import Path as P
 from playwright.sync_api import sync_playwright
 
 root=P(sys.argv[2] if len(sys.argv)>2 else 'hoc-lieu').resolve()
-single=P('../Sao-Kids-Web-1.2.html').resolve()
+single=P('../Sao-Kids-Web-1.3-pilot.html').resolve()
 rows=[r.split('|') for r in P('bai.txt').read_text(encoding='utf8').splitlines()]
 sizes=[(360,800),(390,844),(768,1024),(1366,768),(1920,1080),(375,800),(1280,800)]
 errors=[]

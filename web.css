@@ -113,3 +113,4 @@ div.parents .icon:first-child:not(a *){width:46px;height:46px;color:var(--teal)}
 
 .brand{line-height:1.25;flex-wrap:nowrap}.sky i:last-child{left:88%}.sky i{line-height:1}.sky{overflow:visible}
 .brand{min-height:56px;flex:none;padding:0 3px}.brand svg{height:45px}@media(max-width:760px){.brand{min-height:44px}.brand svg{height:36px}}
+.excel td{padding:4px 1px;font-size:clamp(14px,1.3vw,17px)}.excel .selected{outline:2px solid #006d67;outline-offset:-2px;background:#cff7ec;font-weight:bold}.recap header,.recap footer{display:none}.recap{font-size:24px;padding-top:20px}

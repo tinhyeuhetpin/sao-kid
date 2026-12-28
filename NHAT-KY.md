@@ -46,3 +46,7 @@ Bản 1.1 bổ sung hai bộ gia đình, sửa tải lại bảng trống B08–
 Kế thừa JOURNAL.md từ nhóm đánh giá tại 7b1e1fe. Báo cáo ghi 168 tổ hợp và khảo sát 144 trạng thái, mất bước khi đổi bài và lộ tiến độ thử khi chiếu. Lần đẩy trước của nhóm nghiên cứu bị từ chối. Chưa có bằng chứng lớp thật.
 
 Lần này đã kiểm tra origin, main trùng SHA nghiên cứu, cây làm việc sạch, không có AGENTS.md. Nạp nguyên nội dung docs/WEB-002 từ ZIP vào nhánh docs/sao-kids-web-002-review, đối chiếu từng blob. Không thay mã ứng dụng. Mốc xác nhận từ xa ghi trong mục tiếp theo sau khi kiểm SHA.
+
+## 28/12/2026 · WEB-002A · Nhớ bước từng buổi và tách tổng kết máy chiếu
+
+Đã xác minh 00 trên docs/sao-kids-web-002-review tại 4781baae213088f4fd556154c77459bf2f0d7341. Trước sửa, test_a.py tái hiện B08 về bước 1 và tổng kết hiện 2/12. Sau sửa, cùng thao tác về đúng bước 2, tổng kết riêng, phím mũi tên và Esc hoạt động, bản lưu không đổi. Đã thử thêm chuyển trước/sau, tải lại, làm lại giữ dấu và nhập phiên bản 2. Sửa tọa độ B07, ví dụ và gợi ý B08. Đóng gói thử khớp 47 tệp, 96 slide. Ảnh before/after trong docs/WEB-002. Đây là thử nghiệm Chromium offline, chưa có lớp thật.

@@ -34,7 +34,7 @@ function home(){
  ${guest?'':btn('Đặt lại tiến độ','reset()','','plain')}</div>`
 }
 function route(){
- return backHome()+`<h1>Lộ trình của em</h1>${progress()}<div class="route">`+stages.map((name,k)=>`<section class="card"><b>Chặng ${k+1}</b><h2>${name}</h2>${data.map((r,j)=>stage(j)!==k?'':btn(`<span>${num(j)} · ${r[0]}<small>${j===state.i?'→ Đang chọn · ':''}${state.done.includes(j)?'✓ Đã đánh dấu':'○ Chưa đánh dấu'}</small></span>`,`move(${j},${j===state.i?state.step:0})`,symbols[j],'stop',j===state.i?'aria-current="step"':'')).join('')}</section>`).join('')+'</div>'
+ return backHome()+`<h1>Lộ trình của em</h1>${progress()}<div class="route">`+stages.map((name,k)=>`<section class="card"><b>Chặng ${k+1}</b><h2>${name}</h2>${data.map((r,j)=>stage(j)!==k?'':btn(`<span>${num(j)} · ${r[0]}<small>${j===state.i?'→ Đang chọn · ':''}${state.done.includes(j)?'✓ Đã đánh dấu':'○ Chưa đánh dấu'}</small></span>`,`move(${j})`,symbols[j],'stop',j===state.i?'aria-current="step"':'')).join('')}</section>`).join('')+'</div>'
 }
 function fileFor(i){
  const n=state.age?5:3
@@ -51,7 +51,7 @@ function stepCard(s){
  return `<article class="card step"><div class="directions">
  <b class="tag">Bước ${s+1} / 3</b><h2 ${whole?'':'id="current-step" tabindex="-1"'}>${instruction(i,s)}</h2>
  <p class="correct">${icon('check')} ${checks[i][s]}</p>
- <details><summary>Gợi ý của Robot Sao</summary>${data[i][5]}</details>
+ <details><summary>Gợi ý của Robot Sao</summary>${stepHints[i]?.[s]||data[i][5]}</details>
  ${j===undefined?'':`<div class="practice">${gameButton(j)}<div class="game"></div></div>`}</div>
  <div class="example"><b>Ví dụ mô phỏng</b><div>${example(i,s)}</div></div></article>`
 }
@@ -70,7 +70,10 @@ function lesson(){
  <details><summary>Đối chiếu đáp án mẫu</summary>${d[10]} ${file?link('Mau/'+file,'Tải mẫu '+file):''}</details>
  <p>Ở nhà · ${d[9]}</p>
  ${presenting?'':btn(done.includes(i)?'Bỏ dấu hoàn thành':'Em đã làm xong','mark()','check','primary','id="mark"')+'<p>Dấu của em chỉ để nhớ bài, không phải điểm hay chứng nhận. Web không đọc tệp trên máy.</p>'+progress()}</section>
- <div class="row">${btn('Bài trước',`move(${i-1})`,'back','',i?'':'disabled')}${presenting?'':mapBtn()}${btn((i===11?'Tổng kết':'Bài tiếp')+icon('next'),`move(${i+1})`,'','primary')}</div>`
+ <div class="row">${btn('Bài trước',`move(${i-1})`,'back','',i?'':'disabled')}${presenting?'':btn('Làm lại buổi này','whole=false;move(state.i,0)')+mapBtn()}${btn((i===11?'Tổng kết':'Bài tiếp')+icon('next'),`move(${i+1})`,'','primary')}</div>`
+}
+function recap(){
+ return `${goPage('Thoát trình chiếu','teacher','back')}<h1>Hội chợ tuổi thơ</h1><section class="card"><h2>Bốn sản phẩm của quầy</h2>${example(11,0)}<h2>Khách mua thêm một hộp sữa.</h2>Tệp nào cần sửa? Vì sao đơn giá trên áp phích vẫn giữ nguyên?</section>`
 }
 function summary(){
  const missing=data.map((d,i)=>state.done.includes(i)?'':btn(num(i)+' · '+d[0],`move(${i})`,symbols[i])).join('')
@@ -97,9 +100,9 @@ function startShow(){
 }
 function render(p,focus){
  useKey=null
- if((page==='teacher'||presenting)&&!['teacher','show'].includes(p))state=previous
- if(p==='teacher'&&page!=='teacher'&&!presenting){previous=state;state={...state}}
- presenting=p==='show'
+ if((page==='teacher'||presenting)&&!['teacher','show','recap'].includes(p))state=previous
+ if(p==='teacher'&&page!=='teacher'&&!presenting){previous=state;state=JSON.parse(JSON.stringify(state));state.done=[];state.stepsByLesson.fill(0);state.step=0}
+ presenting=p==='show'||p==='recap'
  if(p!=='lesson')whole=false
  page=p
  document.body.className=p
@@ -108,9 +111,9 @@ function render(p,focus){
    return btn(x,`render('${dest}')`,['user','slide','heart'][j],'',([ 'teacher','parents'].includes(p)?p:'home')===dest?'aria-current="page"':'')
  }).join('')
  $('#notice').textContent=guest?'Máy chung · Không lưu. Tải lại để trở về phiên trước.':warning
- $('main').innerHTML=({home,lesson,map:route,lab,teacher,parents,show:lesson,summary})[p]()
- $('footer').textContent=(single?limit+' ':'')+'Sao Kids · V1.2-web · '+(guest?'Phiên tạm thời':'Tiến độ tự đánh dấu trên trình duyệt này')
- $('#live').textContent=state.done.length+'/12 buổi đã đánh dấu'
+ $('main').innerHTML=({home,lesson,map:route,lab,teacher,parents,show:lesson,summary,recap})[p]()
+ $('footer').textContent=(single?limit+' ':'')+'Sao Kids · V1.3-pilot · '+(guest?'Phiên tạm thời':'Tiến độ tự đánh dấu trên trình duyệt này')
+ $('#live').textContent=presenting?'':state.done.length+'/12 buổi đã đánh dấu'
  const target=focus?$('#'+focus):$('h1')
  if(!focus){target.tabIndex=-1;window.scrollTo(0,0)}
  target.focus({preventScroll:!focus})
@@ -125,8 +128,9 @@ document.addEventListener('keydown',e=>{
  }
  if(!presenting||!['ArrowLeft','ArrowRight'].includes(e.key))return
  e.preventDefault()
+ if(page==='recap'){if(e.key==='ArrowLeft')move(11,2);return}
  const pos=state.i*3+state.step+(e.key==='ArrowRight'?1:-1)
- if(pos>=0&&pos<36)move(Math.floor(pos/3),pos%3)
+ if(pos>=0&&pos<=36)move(Math.floor(pos/3),pos%3)
 })
 readProgress()
 render('home')
