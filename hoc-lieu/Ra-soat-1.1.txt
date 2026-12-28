@@ -1,0 +1,12 @@
+SAO KIDS • RÀ SOÁT 1.1 • 28/12/2026
+
+Có thể dùng cho lớp thử. Chưa có kết quả học sinh thật hoặc kiểm tra trên bộ Office Windows của lớp.
+
+Đã kiểm tra lại gói 1.0 đối chiếu bản nguồn, mở 7 PDF, 7 DOCX, 18 PPTX gồm mẫu, 5 XLSX. Đúng 12 bài, 15 kỹ năng, tổng mẫu 39.000 và 63.000 đồng, số còn thiếu 55.000 đồng. Đọc kết quả lưu sẵn trong Excel. Học phí 1.200.000 đồng chia 12 buổi là 100.000 đồng/buổi. Tổng 18 giờ gồm nghỉ.
+Bản 1.1 thay 3 trang phụ huynh cũ bằng 6 trang theo dõi và 4 trang giá trị học phí. Thêm HTML, sửa nhãn tự đánh dấu, nhắc B08 và B09 mở lại tệp đã làm. Kiểm tra 48 lượt web, 6 hoạt động, liên kết, tiến độ và hai bản HTML ở 360, 390, 768, 1280 px. Chưa kiểm tra mọi trình duyệt hoặc máy in.
+
+Việc cần làm trước khi nhận lớp
+1. Thống nhất ngày học, số học sinh, số máy, lịch học bù, chi phí ngoài học phí nếu có và cách trao bài. Không cam kết tài khoản Canva, ChatGPT, chứng chỉ nghề hay kết quả đồng đều.
+2. Chuẩn bị dữ liệu từng em riêng. Không dùng dấu sao tự đánh dấu làm kết luận. Giáo viên nhập đúng số nguyên 1–4, kiểm tra lại nếu dán dữ liệu Excel. Xem số sản phẩm và mức SK04, SK05 trước khi xác nhận.
+3. Dạy thử B01 và B12, ghi thời gian tìm bài, số lần nhắc, số em được trình bày. B12 dự trù tối đa 8 lượt 4 phút. Nếu sĩ số lớn hơn, cần điều chỉnh trước. Hình Robot Sao lặp trên slide, giáo viên cần thao tác trực tiếp trên máy. Bảng giá trống không tự khôi phục bài học sinh.
+4. Tệp mẫu minh họa không đại diện cho thành tích của trẻ. Chỉ giao bản làm của chính em và ghi rõ nội dung có hỗ trợ.

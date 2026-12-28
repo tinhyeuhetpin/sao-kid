@@ -1,0 +1,23 @@
+SAO KIDS • EM LÀM CHỦ MÁY TÍNH • 1.1
+Giải nén toàn bộ. Mở index.html bằng Chrome hoặc Edge, không cần Internet.
+Chọn nhóm tuổi rồi chọn B01. Chế độ trình chiếu phóng to chữ. Nút Slide tải PowerPoint.
+Giữ nguyên tên thư mục Tap và Mau cạnh index.html.
+
+TRƯỚC LỚP
+1. Kiểm tra chuột, Paint, Notepad, bộ gõ Telex và Office. Thử lưu tệp trên máy lớp.
+2. In Hoc-sinh.pdf và Ho-chieu.pdf cho từng em. Đọc Giao-vien.pdf. Giao-an.docx để sửa lời giảng.
+3. Mỗi em dùng một thư mục riêng. Chép Tap vào đó. Các bản Mau dùng đối chiếu sau khi làm.
+4. B01 lưu tranh vào Tam. B02 lưu thư ở đó. B03 chép vào Quay-Sao rồi dùng tiếp đến B12.
+5. B07 chọn Bang-gia-3 cho Explorer hoặc Bang-gia-5 cho Creator. Trang The bai chứa dữ liệu để nhập. B08–09 dùng lại chính tệp đã lưu. Thầy có thể hỗ trợ nhóm nhỏ điền công thức các dòng còn lại sau khi em làm dòng đầu.
+6. B10 chọn Ke-chuyen-3 hoặc Ke-chuyen-5. B11 dùng PowerPoint, lưu thêm PNG. Nếu đủ điều kiện Canva cho Giáo dục, tạo thiết kế áp phích, thêm tên quầy, ảnh tự vẽ và đơn giá, tải xuống PNG rồi kiểm tra như B11.
+7. B12 dùng bốn sản phẩm. Đổi Sữa từ 2 lên 3 hộp, tổng thành 49.000 hoặc 73.000 đồng. Hoàn tác trước khi lưu. Nếu đổi chủ đề, dùng dữ liệu của chính quầy để kiểm tra.
+
+ĐÁNH GIÁ
+Đọc KIDS-002.md trong thư mục dự án. Mỗi em một bản Danh-gia.xlsx. Mức 1 nhận biết, 2 có hỗ trợ, 3 tự làm, 4 vận dụng mới. Để trống nếu chưa quan sát. Điền số sản phẩm ở B18. Kiểm tra lại bằng quan sát trước khi ký. Không tải hồ sơ học sinh lên Git.
+Tiến độ web chỉ là tự đánh dấu, dùng riêng trên từng trình duyệt. Trên máy chung dùng hộ chiếu giấy.
+
+TÀI LIỆU GIA ĐÌNH
+Trước đăng ký gửi Hoc-phi.pdf. Xác nhận sĩ số, máy, lịch, học bù, chi phí và cách giao bài trước khi thu học phí.
+Sau khi vào lớp dùng Phu-huynh.pdf. In trang 2 đầu khóa, trang 5 sau B06 và trang 6 sau B12. Bản HTML cho phép gõ vào dòng chấm và ô có dấu ba chấm. Chọn In hoặc lưu PDF ngay sau khi điền, xem lại ngắt trang. Không tự lưu thông tin.
+Chỉ chia sẻ riêng kết quả từng em. Không gửi nguyên kho giáo viên thay cho học liệu của con.
+Báo cáo 1.0 là tài liệu lịch sử. Xem Ra-soat-1.1.txt cho thay đổi mới.
