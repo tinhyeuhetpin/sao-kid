@@ -1,15 +1,32 @@
 # Sao Kids • Em làm chủ máy tính
 
-Thầy Lương Mai Sao · 28/12/2026 · Tin học văn phòng cho trẻ 8–12 tuổi
+Thầy Lương Mai Sao · V1.2-web · 28/12/2026
 
-Bản 1.0 đã đóng gói để thử lớp. Mở hoc-lieu/BAT-DAU.txt. Xem báo cáo trong hoc-lieu. Chưa có kết quả dạy thử hoặc bản đẩy lên GitHub.
+Giải nén Sao-Kids-Web-1.2.zip vào thư mục riêng. Mở index.html bằng Chrome. Không tách index.html khỏi downloads.js, Robot-Sao.png, fonts, Tap, Mau và các học liệu còn lại. Không cần mạng hoặc máy chủ. Xem BAT-DAU.txt để chuẩn bị lớp.
 
-Không đưa thông tin học sinh, ảnh thật, điểm cá nhân hoặc tài khoản vào Git. Chỉ dùng học liệu mẫu và dữ liệu giả lập.
+- Học sinh chọn mức Explorer hoặc Creator rồi bắt đầu. Xem lộ trình để chọn buổi bất kỳ. Dùng trình duyệt và đường dẫn cũ khi muốn học tiếp. Trình duyệt có thể tách bộ nhớ giữa các tệp file:// nên khi chuyển thư mục hoặc máy có thể không thấy tiến độ trước.
+- Trên máy chung chọn phiên không lưu trước khi thay đổi mức hay bắt đầu. Tải lại để rời phiên. Chỉ lưu mức, buổi, bước, trạng thái đã bắt đầu và dấu tự chọn ở saokids2. Nếu chưa có dữ liệu mới, web nhập mảng saokids1 hợp lệ một lần. Không ghi tên hoặc nội dung trẻ gõ.
+- Góc giáo viên có tài liệu, mẫu và trình chiếu. Dùng phím trái, phải để chuyển bước, Esc để thoát. Hai bộ gia đình nằm ở góc phụ huynh. Đây là các lối vào giao diện, mọi người có thể xem toàn bộ gói.
+- Bản Sao-Kids-Web-1.2.html rời nhúng robot, phông và giấy phép. Dùng để học, xem ví dụ và luyện tập. Không kèm tài liệu tải về. Bài thực hành bên ngoài web cần các ứng dụng trong hướng dẫn lớp.
+- Trẻ tự kiểm tra sản phẩm. Giáo viên quan sát riêng theo [KIDS-002](KIDS-002.md). Không đưa hồ sơ, ảnh hoặc điểm thật của trẻ vào Git.
 
-[KIDS-002 · Khung tham chiếu](KIDS-002.md) · [Nhật ký](NHAT-KY.md)
+## Dựng lại trên máy phát triển
 
-Chạy `python3 check.py` để kiểm tra cấu trúc và phép tính mẫu. Mỗi thay đổi ghi ngày, mã nhiệm vụ, nội dung, kết quả kiểm tra và quyết định vào nhật ký.
+Giữ mã nguồn trong thư mục riêng có quyền ghi ở thư mục cha. Chạy trong thư mục chứa app.py với Python 3.13. Hai lệnh đầu chỉ cần thư viện chuẩn. Các lệnh còn lại dùng Playwright, Chrome, Pillow và FontTools.
 
-## Tái tạo
-Cần Python với python-pptx, python-docx, weasyprint, xlsxwriter và playwright, phông Noto Sans, LibreOffice và Poppler. Chạy python build.py, python app.py, python report.py. Dùng LibreOffice xuất Mau/Lich.docx thành PDF, Mau/Ap-phich.pptx thành PDF tạm rồi pdftoppm -scale-to 1600 -png -singlefile để tạo Ap-phich.png. Chạy python test_web.py với đường dẫn Chromium làm đối số. Bản có sẵn dùng trực tiếp, không cần môi trường phát triển.
-Sau khi dựng lại bản gốc, chạy python family.py với đường dẫn Chromium làm đối số để tạo hai bộ phụ huynh 1.1.
+```powershell
+python check.py
+python app.py
+python -m pip install playwright pillow "fonttools[woff]"
+$chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+python font_check.py
+python test_web.py $chrome
+python release.py
+python test_web.py $chrome '../Kiểm thử bản 1.2'
+python shots.py $chrome
+python sheet.py
+```
+
+app.py đọc bai.txt, web.html, web.css, fonts.css và bốn mô-đun JS, sinh hoc-lieu/index.html, downloads.js và HTML rời ở thư mục cha. downloads.js chứa bản đóng gói các tệp có thể bị trình duyệt mở ngay trong tab. release.py đối chiếu truoc.sha256 và đếm slide trước khi tạo ZIP rồi giải nén kiểm tra. Ảnh ở ../Anh. Phông Baloo 2 và Be Vietnam Pro lấy từ Fontsource, giấy phép OFL trong hoc-lieu/fonts. Giữ nguyên các tập lệnh tạo tài liệu lịch sử, không chạy build.py hoặc family.py khi dựng web.
+
+Xem [Nhật ký](NHAT-KY.md) và [Báo cáo QA](QA.md).

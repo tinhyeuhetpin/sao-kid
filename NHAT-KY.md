@@ -32,3 +32,11 @@ Website cục bộ, hai nhóm tuổi, tiến độ, sáu hoạt động. Kiểm 
 Đóng gói 1.0 để dạy thử. 48 lượt kiểm tra web, 6 hoạt động, 5 ca đánh giá, 2 bảng giá, 96 slide bài dạy. Xem báo cáo cho giới hạn. Chưa có UAT lớp hoặc đồng bộ GitHub.
 ## KIDS-013 • 28/12/2026
 Bản 1.1 bổ sung hai bộ gia đình, sửa tải lại bảng trống B08–09. Đã kiểm tra web, bố cục và gói. Chưa thử lớp.
+
+## 28/12/2026 • SAO-KIDS-WEB-001 • V1.2-web
+
+- Nhận ZIP, đọc bàn giao, lưu mốc e4bf1ec, chụp giao diện và tạo danh sách băm trước khi sửa. Dựng nhánh feature/sao-kids-web-001.
+- 3c0477f · Tái hiện ba lỗi và xây dựng cơ chế lưu phiên bản 2, nhập dữ liệu cũ, học tạm và điều hướng có điểm kết thúc.
+- e910552 · Tách nguồn, ghép qua vị trí chèn rõ ràng, giữ bai.txt, thêm hai phông OFL, lộ trình năm chặng, học từng bước, ví dụ, sáu hoạt động, trình chiếu và hai bộ gia đình. Sửa lỗi bố cục góc phụ huynh và hành vi tải PDF cục bộ sau tự kiểm.
+- 10f3650 · Tự động hóa kiểm thử, chụp ảnh và đóng gói. Hai lượt cuối đạt 168 tổ hợp mỗi lượt. Bản giải nén trong đường dẫn có dấu và khoảng trắng giữ đủ 96 slide và khớp 47 mã băm. Xem QA.md để biết phạm vi và giới hạn.
+- Chỉ thay phần web và hướng dẫn liên quan. Không tái tạo tài liệu gia đình, chưa thử lớp, chưa làm KIDS-014, KIDS-015, KIDS-016. Không merge, push hoặc triển khai công khai.
