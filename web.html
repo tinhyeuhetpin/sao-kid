@@ -1,30 +1,15 @@
-<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Sao Kids • Em làm chủ máy tính</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:24px;background:#f1f7ff;color:#123460;font:18px/1.55 Arial}h1,h2{line-height:1.14}h1{font-size:clamp(29px,4vw,49px);margin:12px 0}header,article,details{border-radius:22px;background:white;padding:clamp(16px,4vw,38px);margin:14px 0;overflow:auto}img{float:right;width:22%;max-width:174px}b,summary{color:#006d67;font-weight:bold}button,a,select,input{display:inline-block;font:inherit;border:1px solid #bbd3ef;padding:9px 14px;border-radius:12px;color:#104a98;background:white;margin:4px;cursor:pointer;max-width:100%}button:hover,a:hover,button.on{background:#105bc4;color:white}button.done{border-bottom:5px solid #008777}nav{display:grid;grid-template-columns:repeat(6,1fr)}aside{background:#fff2ca;padding:18px;border-radius:12px}li{margin:12px 0}summary{cursor:pointer}#arena{background:#e1f3ff;position:relative;height:180px}#hit{position:absolute;background:gold;color:#123460;border-radius:50%;width:54px;height:54px}body.show{font-size:27px;max-width:1300px}body.show nav,body.show header{display:none}progress{accent-color:#008777;max-width:100%}@media(max-width:650px){body{padding:8px;font-size:16px}nav{grid-template-columns:repeat(4,1fr)}button,a{padding:9px}img{width:26%}}
-</style><header><img src="Robot-Sao.png" alt="Robot Sao cầm bút"><b>SAO KIDS　 /　 LƯƠNG MAI SAO</b><h1>Em làm chủ máy tính</h1>Hội chợ tuổi thơ • 12 buổi<p><progress max=12 id=bar></progress> <span id=count></span></p></header>
-<select id=age aria-label="Nhóm tuổi"><option>Explorer • 8–9 tuổi</option><option>Creator • 10–12 tuổi</option></select><button onclick="document.body.classList.toggle('show')">Chế độ trình chiếu</button><button onclick="go((i+1)%12)">Bài tiếp →</button>
-<nav></nav><article id=lesson></article>
-<details open><summary>Phòng luyện tập</summary><button onclick="mouse()">Bắt sao</button><button onclick="typeGame()">Gõ có dấu</button><button onclick="quiz()">Đố vui</button><div id=game></div></details>
-<details><summary>Góc giáo viên và gia đình</summary><p>Trước đăng ký, dùng Hoc-phi.pdf. Sau khi nhập học, dùng Phu-huynh.pdf hoặc mở Phu-huynh.html để điền rồi in. Chép riêng thư mục Tap cho học sinh. Mở thư mục Mau để xem đáp án. Với Excel, đọc dữ liệu từ trang The bai. Lưu một bản đánh giá cho từng em trên máy lớp.</p><div id=files></div><p>Tiến độ chỉ dành cho một hồ sơ trên trình duyệt này. Máy dùng chung nên dùng hộ chiếu giấy.</p><button onclick="if(confirm('Xóa dấu hoàn thành trên máy này?')){done=[];save();go(0)}">Đặt lại tiến độ</button></details>
-<p id=note></p><script>
-const data=LESSONDATA, $=s=>document.querySelector(s);let i=0,done=[],idx=0
-function warn(){$('#note').textContent='Trình duyệt chặn lưu. Tiến độ chỉ giữ đến khi đóng trang.'}
-try{done=JSON.parse(localStorage.getItem('saokids1')||'[]')}catch{warn()}
-function save(){try{localStorage.setItem('saokids1',JSON.stringify(done))}catch{warn()}}
-function link(path,label){return '<a href="'+path+'" download>'+label+'</a>'}
-function go(n){
-i=n;let d=data[n],g=$('#age').selectedIndex,num=String(n+1).padStart(2,'0'),file=['','','','Gioi-thieu.docx','Thiep.docx','Lich.docx',...Array(3).fill('Bang-gia-'+(g?5:3)+'.xlsx'),'Ke-chuyen-'+(g?5:3)+'.pptx','Ap-phich.pptx',''][n]
-if(n===1)file='Thu.txt'
-$('nav').innerHTML=data.map((v,j)=>'<button class="'+(j===n?'on ':'')+(done.includes(j)?'done':'')+'" onclick="go('+j+')" title="'+v[0]+'">'+(done.includes(j)?'✓ ':'')+'B'+(j+1)+'</button>').join('')
-$('#bar').value=done.length;$('#count').textContent=done.length+'/12 buổi'
-$('#lesson').innerHTML='<b>BUỔI '+num+'　 /　 '+d[11]+'</b><h2>'+d[0]+'</h2><p>'+d[1]+'</p><ol>'+d.slice(2,5).map(t=>'<li>'+t+'</li>').join('')+'</ol><aside>'+d[6+g]+'</aside><p>'+d[8]+'</p><details><summary>Gợi ý khi gặp khó</summary>'+d[5]+'</details><p>Ở nhà • '+d[9]+'</p>'+link('B'+num+'.pptx','Slide')+(file?([7,8].includes(n)?'<p><b>Mở lại bảng đã lưu từ buổi trước.</b> Chỉ tải bản trống nếu cần làm lại. Hãy lưu với tên khác.</p>'+link('Tap/'+file,'Bản trống dự phòng'):link('Tap/'+file,'Bài tập'))+link('Mau/'+file,'Xem mẫu'):'')+'<button class=on onclick="finish()">'+(done.includes(n)?'Đã tự đánh dấu ★':'Em đã làm xong')+'</button>'
-}
-function finish(){if(!done.includes(i))done.push(i);save();go(i)}
-$('#age').onchange=()=>go(i)
-$('#files').innerHTML=['Giao-vien.pdf','Giao-an.docx','Hoc-sinh.pdf','Ho-chieu.pdf','Hoc-phi.pdf','Hoc-phi.html','Phu-huynh.pdf','Phu-huynh.html','Chung-nhan.pdf','Danh-gia.xlsx','Robot-Sao.png'].map(x=>link(x,x)).join('')
-function mouse(){let k=0;$('#game').innerHTML='<p id=msg>Bấm đúng 5 ngôi sao.</p><div id=arena><button id=hit aria-label="Sao">★</button></div>';$('#hit').onclick=()=>{k++;$('#msg').textContent=k===5?'Em đã bắt đủ 5 sao!':k+'/5';let h=$('#hit');h.style.left=Math.random()*($('#arena').clientWidth-66)+'px';h.style.top=Math.random()*110+'px';if(k===5)h.remove()}}
-function typeGame(){let t=['Bé vẽ cá.','Quầy Bánh Sao','Sữa và táo'][idx++%3];$('#game').innerHTML='<p>Gõ đúng cả dấu câu • '+t+'</p><input aria-label="Gõ câu"><p id=msg></p>';$('input').oninput=e=>$('#msg').textContent=e.target.value.normalize('NFC')===t?'Chính xác!':'Kiểm tra chữ hoa, dấu và khoảng trắng.';$('input').focus()}
-let qi=0
-function quiz(){let [q,...a]=[['Ai đó xin ảnh riêng. Em sẽ làm gì?','Dừng và báo người lớn','Gửi ngay'],['Phím nào giúp hoàn tác?','Ctrl + Z','Ctrl + S'],['Hai hộp sữa giá 10.000 đồng mỗi hộp có tổng bao nhiêu?','20.000 đồng','10.000 đồng'],['Hàm nào tính tổng?','SUM','MAX'],['Lưu bài bằng phím nào?','Ctrl + S','Ctrl + C']][qi++%5];let ok=a[0];if(qi%2)a.reverse();$('#game').innerHTML='<p>'+q+'</p>'+a.map(t=>'<button>'+t+'</button>').join('')+'<p id=msg></p>';document.querySelectorAll('#game button').forEach(b=>b.onclick=()=>$('#msg').textContent=b.textContent===ok?'Đúng rồi! Chọn Đố vui để chơi tiếp.':'Em thử lại nhé.')}
-go(data.findIndex((_,j)=>!done.includes(j))<0?0:data.findIndex((_,j)=>!done.includes(j)))
-</script></html>
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sao Kids • Em làm chủ máy tính</title>
+<style>@@CSS@@</style></head>
+<body>
+<header><div class="wrap row"><button class="brand" onclick="render('home')" aria-label="Sao Kids về trang đầu">
+<svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#ffcb36" stroke="#efa11d" stroke-width="2" d="M20 6Q24 -1 28 6L33 15 43 17Q49 18 44 24L37 31 38 41Q39 47 33 44L24 39 14 44Q8 46 10 39L11 30 4 23Q0 17 6 16L16 15Z"/><path stroke="#123460" fill="none" stroke-linecap="round" stroke-width="3" d="M18 21v3m12-3v3m-9 4q3 4 6 0"/></svg>Sao <span>Kids</span></button><nav></nav></div></header>
+<div class="wrap"><div id="notice" role="status"></div><div id="live" class="sr" role="status"></div>
+<main></main><footer></footer></div>
+<template id="robot"><img src="@@ROBOT@@" alt="Robot Sao cầm bút chì vàng"></template>
+@@DOWNLOADS@@<script>
+const data=@@DATA@@, single=@@SINGLE@@
+@@JS@@
+</script></body></html>

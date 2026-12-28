@@ -1,7 +1,7 @@
-SAO KIDS • EM LÀM CHỦ MÁY TÍNH • 1.1
+SAO KIDS • EM LÀM CHỦ MÁY TÍNH • 1.2-web
 Giải nén toàn bộ. Mở index.html bằng Chrome hoặc Edge, không cần Internet.
-Chọn nhóm tuổi rồi chọn B01. Chế độ trình chiếu phóng to chữ. Nút Slide tải PowerPoint.
-Giữ nguyên tên thư mục Tap và Mau cạnh index.html.
+Chọn mức nhiệm vụ rồi Bắt đầu hoặc Tiếp tục. Trên máy chung, chọn Học trên máy chung trước khi đổi mức. Tải lại để rời phiên tạm. Góc Giáo viên có trình chiếu và slide.
+Giữ nguyên tên thư mục Tap, fonts và Mau cạnh index.html.
 
 TRƯỚC LỚP
 1. Kiểm tra chuột, Paint, Notepad, bộ gõ Telex và Office. Thử lưu tệp trên máy lớp.

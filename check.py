@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-s=Path('KIDS-002.md').read_text()
+s=Path('KIDS-002.md').read_text(encoding='utf8')
 lessons=re.findall(r'^\| B(\d\d) .*?\(([0-9 ]+)\) \| (.+?) \| (.+?) \| (.+?) \|$',s,re.M)
 skills=re.findall(r'^\| SK(\d\d) .*? \| (.+?) \| (.+?) \| (B.+?) \|$',s,re.M)
 assert [int(x[0]) for x in lessons]==list(range(1,13))

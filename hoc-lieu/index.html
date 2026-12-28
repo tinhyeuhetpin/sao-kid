@@ -1,45 +1,591 @@
-<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Sao Kids • Em làm chủ máy tính</title>
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sao Kids • Em làm chủ máy tính</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:24px;background:#f1f7ff;color:#123460;font:18px/1.55 Arial}h1,h2{line-height:1.14}h1{font-size:clamp(29px,4vw,49px);margin:12px 0}header,article,details{border-radius:22px;background:white;padding:clamp(16px,4vw,38px);margin:14px 0;overflow:auto}img{float:right;width:22%;max-width:174px}b,summary{color:#006d67;font-weight:bold}button,a,select,input{display:inline-block;font:inherit;border:1px solid #bbd3ef;padding:9px 14px;border-radius:12px;color:#104a98;background:white;margin:4px;cursor:pointer;max-width:100%}button:hover,a:hover,button.on{background:#105bc4;color:white}button.done{border-bottom:5px solid #008777}nav{display:grid;grid-template-columns:repeat(6,1fr)}aside{background:#fff2ca;padding:18px;border-radius:12px}li{margin:12px 0}summary{cursor:pointer}#arena{background:#e1f3ff;position:relative;height:180px}#hit{position:absolute;background:gold;color:#123460;border-radius:50%;width:54px;height:54px}body.show{font-size:27px;max-width:1300px}body.show nav,body.show header{display:none}progress{accent-color:#008777;max-width:100%}@media(max-width:650px){body{padding:8px;font-size:16px}nav{grid-template-columns:repeat(4,1fr)}button,a{padding:9px}img{width:26%}}
-</style><header><img src="Robot-Sao.png" alt="Robot Sao cầm bút"><b>SAO KIDS　 /　 LƯƠNG MAI SAO</b><h1>Em làm chủ máy tính</h1>Hội chợ tuổi thơ • 12 buổi<p><progress max=12 id=bar></progress> <span id=count></span></p></header>
-<select id=age aria-label="Nhóm tuổi"><option>Explorer • 8–9 tuổi</option><option>Creator • 10–12 tuổi</option></select><button onclick="document.body.classList.toggle('show')">Chế độ trình chiếu</button><button onclick="go((i+1)%12)">Bài tiếp →</button>
-<nav></nav><article id=lesson></article>
-<details open><summary>Bàn thực hành • thử ngay trên máy</summary>
-<button onclick="keys()">Bàn phím</button><button onclick="shop()">Tính tiền</button><button onclick="poll()">Phiếu bầu</button>
-<div id=lab></div></details><details open><summary>Phòng luyện tập</summary><button onclick="mouse()">Bắt sao</button><button onclick="typeGame()">Gõ có dấu</button><button onclick="quiz()">Đố vui</button><div id=game></div></details>
-<details><summary>Góc giáo viên và gia đình</summary><p>Trước đăng ký, dùng Hoc-phi.pdf. Sau khi nhập học, dùng Phu-huynh.pdf hoặc mở Phu-huynh.html để điền rồi in. Chép riêng thư mục Tap cho học sinh. Mở thư mục Mau để xem đáp án. Với Excel, đọc dữ liệu từ trang The bai. Lưu một bản đánh giá cho từng em trên máy lớp.</p><div id=files></div><p>Tiến độ chỉ dành cho một hồ sơ trên trình duyệt này. Máy dùng chung nên dùng hộ chiếu giấy.</p><button onclick="if(confirm('Xóa dấu hoàn thành trên máy này?')){done=[];save();go(0)}">Đặt lại tiến độ</button></details>
-<p id=note></p><script>
-const data=[["Vẽ biển hiệu", "Sao muốn mở quầy bánh. Em sẽ vẽ gì để bạn nhận ra quầy từ xa?", "Mở Paint, chọn Hình dạng rồi chọn hình tròn.", "Kéo chéo trên nền trắng. Chọn thùng sơn và bấm vào trong vòng tròn.", "Thêm một chiếc bánh nhỏ. Nhấn Ctrl+Shift+S, chọn PNG và lưu tên Bien-hieu.", "Cả nền đổi màu? Hoàn tác bằng Ctrl+Z, tìm chỗ hở rồi tô lại.", "Vẽ chiếc bánh tròn trên chiếc đĩa.", "Ghép bốn hình, sửa một nét rồi đổi màu bánh.", "Bạn có nhận ra món ăn khi em chưa nói tên?", "Hãy chỉ một vật có thể vẽ bằng hai hình.", "Tranh PNG mở lại được, có ít nhất hai vùng màu.", "Bien-hieu.png"], ["Thư mất dấu", "Sao viết “Be ve ca”. Em hiểu câu ấy theo mấy cách?", "Mở Notepad. Kiểm tra bộ gõ đang ở chế độ tiếng Việt, kiểu Telex.", "Gõ “Bes vex cas” để được “Bé vẽ cá”. Dùng Shift cho chữ đầu câu.", "Xuống dòng bằng Enter. Sửa một dấu bằng Backspace rồi lưu Thu.txt với UTF-8.", "Nếu hiện nguyên chữ s ở cuối, kiểm tra chế độ V và thử lại trong dòng mới.", "Gõ “Bé vẽ cá. Cá màu đỏ.”", "Viết bốn câu giới thiệu một món có tên tiếng Việt. Sửa hai lỗi.", "Nếu xóa nhầm cả câu, em dùng phím nào?", "Gõ lại tên món yêu thích mà không nhìn mẫu.", "Ctrl+Z khôi phục được câu vừa xóa. Đóng rồi mở lại vẫn còn dấu.", "Thu.txt"], ["Kho báu bí mật", "Ảnh chiếc bánh lẫn trong thư. Làm thế nào để ngày mai tìm được trong một phút?", "Mở File Explorer bằng Windows+E. Trong thư mục luyện tập, nhấn Ctrl+Shift+N và đặt tên Quay-Sao.", "Chọn tranh, nhấn Ctrl+C, mở Quay-Sao rồi nhấn Ctrl+V. Lặp lại với thư.", "Đóng cửa sổ rồi tìm lại cả hai tệp. Khi có người lạ xin ảnh riêng, dừng và báo người lớn.", "Không thấy tranh? Tìm Bien-hieu trong thư mục luyện tập, xem đường dẫn trước khi chép.", "Cất hai tệp và mở lại từng tệp.", "Tạo hai thư mục con Anh và Thu. Đổi tên bản sao bằng chuột phải, chuyển về đúng chỗ.", "Một người hứa tặng quà nếu em gửi ảnh nhà. Em làm gì?", "Vẽ sơ đồ chỗ cất bài. Bỏ qua mọi thông tin cá nhân.", "Mở đúng tranh và thư. Từ chối gửi ảnh, báo người lớn tin cậy.", "Quay-Sao"], ["Nhật ký mở quầy", "Một bạn chưa từng tới hội chợ. Em muốn kể điều gì trước tiên?", "Mở Word, tạo tài liệu trống. Gõ “Quầy Bánh Sao”, Enter và viết lời giới thiệu.", "Chọn riêng tiêu đề, nhấn Ctrl+B rồi Ctrl+E. Căn trái phần thân bằng Ctrl+L.", "Đọc lại tên món và lý do chọn. Lưu Gioi-thieu.docx vào Quay-Sao.", "Cả đoạn bị in đậm? Chọn đúng phần thân rồi nhấn Ctrl+B để tắt.", "Viết ba câu về tên quầy, món chính và lý do em thích.", "Chia 5–6 câu thành hai đoạn. Thêm lời mời ở câu cuối.", "Bạn nghe xong có kể lại được quầy bán gì không?", "Thử nói lời giới thiệu bằng một câu.", "Tiêu đề tách riêng, nội dung đủ ba ý và còn chỉnh sửa được.", "Gioi-thieu.docx"], ["Thiệp mời", "Khách chỉ nhìn thiệp một lúc. Em đặt giờ mở cửa ở đâu?", "Trong Word, gõ “Mời bạn ghé Quầy Bánh Sao” và “9 giờ • Sân Mây” trên hai dòng.", "Chọn Chèn (Insert) → Ảnh (Pictures) → Thiết bị này. Chọn tranh B01.", "Kéo góc ảnh để thu nhỏ. Đặt ảnh cùng dòng với chữ, kiểm tra thông tin rồi lưu Thiep.docx.", "Nếu ảnh đẩy giờ sang trang sau, thu nhỏ ảnh từ góc và bỏ dòng trống.", "Thay lời mời trong mẫu và chèn một ảnh.", "Tự sắp xếp thiệp. Ghi nguồn “Tranh em vẽ” nếu đúng.", "Vì sao mình không in số điện thoại thật lên thiệp lớp?", "Nhờ người nhà đọc giờ trên bản nháp giấy.", "Đọc được giờ và tên quầy trong 5 giây. Không có dữ liệu riêng.", "Thiep.docx"], ["Lịch trực quầy", "Hai bạn cùng đến lúc mở quầy, nhưng lúc dọn lại chẳng có ai. Em sửa lịch thế nào?", "Trong Word chọn Chèn → Bảng. Tạo 4 hàng gồm một hàng tiêu đề và ba ca.", "Ghi Ca và Việc. Dùng Tab sang ô kế. Nhập các việc mở quầy, bán hàng và dọn.", "Kéo đường chia cột cho vừa chữ. Lưu Lich.docx rồi chọn Lưu dưới dạng PDF.", "Thừa một hàng do nhấn Tab ở ô cuối? Hoàn tác ngay một lần.", "Hoàn thiện 2 cột, 3 ca. Nhờ thầy hỗ trợ xuất PDF.", "Dùng 3 cột và 5 hàng gồm tiêu đề. Thêm người trực bằng biệt danh.", "Nếu đổi giờ nghỉ, em phải kiểm tra những ca nào?", "Lập lịch ba việc cho sáng chủ nhật trên giấy.", "Tìm được ca dọn quầy trong cả bản Word và PDF. Chữ không bị cắt.", "Lich.docx"], ["Cửa hàng tí hon", "Ba chiếc bánh giá 5.000 đồng mỗi chiếc. Khách đưa 20.000 đồng có đủ không?", "Mở trang Quay. A là món, B là số lượng, C là đơn giá, D là thành tiền.", "Nhập B2 là 3 và C2 là 5000. Tại D2 gõ =B2*C2 rồi Enter.", "Kéo chấm ở góc dưới bên phải D2 xuống các dòng hàng. Lưu bản Bang-gia.xlsx.", "Nếu thấy ####, kéo rộng cột. Nếu ra lỗi giá trị, xóa chữ “đồng” khỏi ô số.", "Điền 3 dòng. Cùng thầy kiểm tra phép nhân đầu tiên.", "Điền 5 dòng và kiểm tra D6 có tham chiếu B6, C6.", "Đổi số lượng có làm thay đổi đơn giá không?", "Tính nhẩm tiền hai chiếc bánh cùng giá.", "D2 bằng 15.000 đồng. Khách còn 5.000 đồng. Bảng 3 món có tổng 39.000, 5 món có tổng 63.000.", "Bang-gia.xlsx"], ["Heo đất biết tính", "Sao muốn mua bộ ghép hình 100.000 đồng. Em giúp Sao tính số tiền còn thiếu nhé.", "Mở trang Heo. Nhập 5000, 10000, 5000, 15000, 10000 vào B2 đến B6.", "Tại B7 gõ =SUM(B2:B6). Nhập 100000 vào B8. Tại B9 gõ =B8-B7.", "Đổi B2 thành 25000, đọc lại số còn thiếu rồi hoàn tác. Về Quay, cộng cột D bằng SUM.", "Tổng bị thiếu ngày cuối? Chọn B7, kiểm tra vùng kết thúc tại B6 rồi Enter.", "Tính tổng 5 ngày. Cộng D2 đến D4 ở Quay cùng thầy.", "Sửa công thức =SUM(B2:B5) và cộng D2 đến D6 ở Quay.", "Vì sao thêm 20.000 đồng mà số còn thiếu lại giảm?", "Tự nghĩ một mục tiêu giả định và hai khoản tiết kiệm.", "Ban đầu có 45.000, thiếu 55.000. Sau thay đổi có 65.000, thiếu 35.000 đồng.", "Bang-gia.xlsx"], ["Món được yêu thích", "Chỉ còn chỗ treo một biển quảng cáo. Em chọn món nào dựa trên phiếu bầu?", "Mở trang Phieu. Nhập lượt chọn theo thứ tự 8, 12, 5 cho ba món đầu. Hai món sau có 7 và 10 lượt.", "Chọn từ A1 đến B4 hoặc B6 tùy nhóm. Chọn Chèn → Biểu đồ cột → Cột nhóm.", "Đặt tên “Món được yêu thích”. Đọc số phiếu trên bảng rồi so với cột cao nhất.", "Nếu tên món thành số 1, 2, 3, chọn lại cả cột A và hàng tiêu đề.", "Tạo 3 cột và đọc đúng món được chọn nhiều nhất.", "Tạo 5 cột. Tìm chênh lệch giữa món cao nhất và thấp nhất.", "Nếu món đứng cuối được thêm 8 phiếu, kết quả đổi ra sao?", "Vẽ 3 cột thể hiện số bút ở ba hộp giả định.", "Sữa đứng đầu với 12 phiếu, hơn Táo 7 phiếu. Thêm 8 thì Táo có 13 phiếu.", "Bang-gia.xlsx"], ["Kể chuyện gian hàng", "Nếu chỉ có một phút giới thiệu quầy, em sẽ kể ba điều gì?", "Mở PowerPoint. Tạo trang đầu có tên quầy. Nhấn Ctrl+M để thêm trang.", "Chèn hình món nổi bật ở trang hai. Ghi giá bán trên trang ba theo cột C của Quay.", "Nhấn F5 để kể thử. Dùng phím mũi tên chuyển trang và Esc để thoát. Lưu Ke-chuyen.pptx.", "Nếu lỡ ghi tổng tiền thay cho đơn giá, mở Quay và tìm cột C cùng dòng món.", "Hoàn thiện 3 trang và tập nói với bạn.", "Thêm một trang biểu đồ và một trang lời mời. Trở về trang giá khi bạn hỏi.", "Vì sao em chọn giới thiệu món này?", "Tập nói một lần không đọc nguyên văn.", "Trình chiếu chạy được. Nếu chọn Sữa, giá là 10.000 đồng mỗi hộp.", "Ke-chuyen.pptx"], ["Áp phích hội chợ", "Từ cuối lớp, bạn có đọc được giá món bán chạy nhất không?", "Tạo một trang PowerPoint trống. Gõ tên món và giá, đặt chữ đậm trên nền sáng.", "Chèn tranh của em. Để khoảng trống quanh giá. Nhờ bạn xem trong 5 giây.", "Lưu bản sửa được, sau đó Lưu dưới dạng PNG và chọn chỉ trang hiện tại. Mở ảnh kiểm tra.", "Nếu ảnh bị méo, hoàn tác và kéo từ góc. Nếu chữ chìm, dùng màu đậm hơn.", "Sửa tên, giá và hình trong mẫu. Xuất ảnh cùng thầy.", "Tự dàn trang, hỏi ý kiến bạn rồi sửa một chi tiết trước khi xuất.", "Em đã bỏ bớt điều gì để khách nhìn giá nhanh hơn?", "Thử vẽ lại áp phích bằng hai màu.", "Bạn nêu đúng tên món và đơn giá. Không dùng địa chỉ hoặc số điện thoại thật.", "Ap-phich.png"], ["Hội chợ tuổi thơ", "Khách đổi số lượng ngay lúc thanh toán. Em có thể cập nhật đơn hàng mà vẫn giữ đúng giá không?", "Mở lời giới thiệu, bảng giá, bài trình chiếu và áp phích trong thư mục quầy.", "Đổi số lượng Sữa từ 2 thành 3. Kiểm tra thành tiền và tổng. Khôi phục đơn cũ.", "Trình bày trước lớp, trả lời một câu hỏi rồi lưu bài và đóng ứng dụng.", "Thiếu tệp? Tìm theo tên trong thư mục quầy. Nếu dùng bản dự phòng, nói rõ phần mình đã tự làm.", "Mở đủ bốn sản phẩm. Nói 1–2 phút theo thẻ gợi ý.", "Đối chiếu ba nơi ghi giá, sửa một lỗi và nói 2–3 phút.", "Nếu đơn giá đổi thật, những tệp nào phải sửa?", "Kể cho người thân nghe một lỗi em đã tự sửa.", "Sữa thành 30.000 đồng, tổng tăng 10.000. Đơn giá trên bảng, slide và poster vẫn là 10.000 đồng.", "Quay-Sao"]], $=s=>document.querySelector(s);let i=0,done=[],idx=0
-function warn(){$('#note').textContent='Trình duyệt chặn lưu. Tiến độ chỉ giữ đến khi đóng trang.'}
-try{done=JSON.parse(localStorage.getItem('saokids1')||'[]')}catch{warn()}
-function save(){try{localStorage.setItem('saokids1',JSON.stringify(done))}catch{warn()}}
-function link(path,label){return '<a href="'+path+'" download>'+label+'</a>'}
-function go(n){
-i=n;let d=data[n],g=$('#age').selectedIndex,num=String(n+1).padStart(2,'0'),file=['','','','Gioi-thieu.docx','Thiep.docx','Lich.docx',...Array(3).fill('Bang-gia-'+(g?5:3)+'.xlsx'),'Ke-chuyen-'+(g?5:3)+'.pptx','Ap-phich.pptx',''][n]
-if(n===1)file='Thu.txt'
-$('nav').innerHTML=data.map((v,j)=>'<button class="'+(j===n?'on ':'')+(done.includes(j)?'done':'')+'" onclick="go('+j+')" title="'+v[0]+'">'+(done.includes(j)?'✓ ':'')+'B'+(j+1)+'</button>').join('')
-$('#bar').value=done.length;$('#count').textContent=done.length+'/12 buổi'
-$('#lesson').innerHTML='<b>BUỔI '+num+'　 /　 '+d[11]+'</b><h2>'+d[0]+'</h2><p>'+d[1]+'</p><ol>'+d.slice(2,5).map(t=>'<li>'+t+'</li>').join('')+'</ol><aside>'+d[6+g]+'</aside><p>'+d[8]+'</p><details><summary>Gợi ý khi gặp khó</summary>'+d[5]+'</details><p>Ở nhà • '+d[9]+'</p>'+link('B'+num+'.pptx','Slide')+(file?([7,8].includes(n)?'<p><b>Mở lại bảng đã lưu từ buổi trước.</b> Chỉ tải bản trống nếu cần làm lại. Hãy lưu với tên khác.</p>'+link('Tap/'+file,'Bản trống dự phòng'):link('Tap/'+file,'Bài tập'))+link('Mau/'+file,'Xem mẫu'):'')+'<button class=on onclick="finish()">'+(done.includes(n)?'Đã tự đánh dấu ★':'Em đã làm xong')+'</button>'
-}
-function finish(){if(!done.includes(i))done.push(i);save();go(i)}
-$('#age').onchange=()=>{go(i);$('#lab').innerHTML=''}
-$('#files').innerHTML=['Giao-vien.pdf','Giao-an.docx','Hoc-sinh.pdf','Ho-chieu.pdf','Hoc-phi.pdf','Hoc-phi.html','Phu-huynh.pdf','Phu-huynh.html','Chung-nhan.pdf','Danh-gia.xlsx','Robot-Sao.png'].map(x=>link(x,x)).join('')
-function mouse(){let k=0;$('#game').innerHTML='<p id=msg>Bấm đúng 5 ngôi sao.</p><div id=arena><button id=hit aria-label="Sao">★</button></div>';$('#hit').onclick=()=>{k++;$('#msg').textContent=k===5?'Em đã bắt đủ 5 sao!':k+'/5';let h=$('#hit');h.style.left=Math.random()*($('#arena').clientWidth-66)+'px';h.style.top=Math.random()*110+'px';if(k===5)h.remove()}}
-function typeGame(){let t=['Bé vẽ cá.','Quầy Bánh Sao','Sữa và táo'][idx++%3];$('#game').innerHTML='<p>Gõ đúng cả dấu câu • '+t+'</p><input aria-label="Gõ câu"><p id=msg></p>';$('input').oninput=e=>$('#msg').textContent=e.target.value.normalize('NFC')===t?'Chính xác!':'Kiểm tra chữ hoa, dấu và khoảng trắng.';$('input').focus()}
-let qi=0
-function quiz(){let [q,...a]=[['Ai đó xin ảnh riêng. Em sẽ làm gì?','Dừng và báo người lớn','Gửi ngay'],['Phím nào giúp hoàn tác?','Ctrl + Z','Ctrl + S'],['Hai hộp sữa giá 10.000 đồng mỗi hộp có tổng bao nhiêu?','20.000 đồng','10.000 đồng'],['Hàm nào tính tổng?','SUM','MAX'],['Lưu bài bằng phím nào?','Ctrl + S','Ctrl + C']][qi++%5];let ok=a[0];if(qi%2)a.reverse();$('#game').innerHTML='<p>'+q+'</p>'+a.map(t=>'<button>'+t+'</button>').join('')+'<p id=msg></p>';document.querySelectorAll('#game button').forEach(b=>b.onclick=()=>$('#msg').textContent=b.textContent===ok?'Đúng rồi! Chọn Đố vui để chơi tiếp.':'Em thử lại nhé.')}
-go(data.findIndex((_,j)=>!done.includes(j))<0?0:data.findIndex((_,j)=>!done.includes(j)))
 
-function keys(){
-let t='';$('#lab').innerHTML='<p>Gõ lại từ SAO bằng cách chọn các phím.</p><aside id=screen>…</aside>'+['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map(r=>'<div>'+[...r].map(c=>'<button style="margin:1px;padding:6px 4px;min-width:8%">'+c+'</button>').join('')+'</div>').join('')+'<button>Xóa</button>'
-document.querySelectorAll('#lab button').forEach(b=>b.onclick=()=>{t=b.textContent==='Xóa'?t.slice(0,-1):(t+b.textContent).slice(0,9);$('#screen').textContent=t==='SAO'?'SAO ★ Chính xác!':t||'…'})
+@font-face {
+  font-family: 'Baloo 2 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url(fonts/baloo-2-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+251, U+259, U+261, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9-20AB, U+20AD-20AE, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
 }
-function shop(){
-$('#lab').innerHTML='<p>Giá mỗi hộp sữa là 10.000 đồng. Em thử đổi số lượng.</p><label>Số hộp <input id=qty type=number min=0 max=99 value=2></label><aside id=money></aside>'
-let q=$('#qty');q.oninput=()=>$('#money').textContent=q.value!==''&&q.checkValidity()?q.value+' × 10.000 = '+(q.value*10000).toLocaleString('vi-VN')+' đồng':'Nhập số nguyên từ 0 đến 99.';q.oninput()
+
+@font-face {
+  font-family: 'Baloo 2 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url(fonts/baloo-2-vietnamese-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;
 }
-function poll(){
-let names=['Bánh','Sữa','Táo','Nước','Kẹo'],v=[8,12,5,7,10].slice(0,$('#age').selectedIndex?5:3)
-function draw(){$('#lab').innerHTML='<p>Thêm phiếu cho một món rồi quan sát thanh màu.</p>'+v.map((x,j)=>'<button>+ '+names[j]+'</button> '+x+' phiếu<div style="background:#105bc4;height:13px;width:'+100*x/Math.max(...v)+'%"></div>').join('')+'<p>Dẫn đầu • '+names.filter((_,j)=>v[j]===Math.max(...v)).join(', ')+'</p>'
-document.querySelectorAll('#lab button').forEach((b,j)=>b.onclick=()=>{v[j]++;draw()})}draw()}
-</script></html>
+
+@font-face {
+  font-family: 'Baloo 2 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url(fonts/baloo-2-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Baloo 2 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url(fonts/baloo-2-extra-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+7F, U+2D8-2D9, U+2DB, U+307, U+30B-30C, U+30F, U+311-312, U+324, U+326, U+328, U+32E, U+331, U+3C0, U+2007-2008, U+200A, U+2010, U+2012, U+2015, U+2021, U+2030, U+2070, U+2074-2079, U+207D-2089, U+208D-208E, U+2116-2117, U+2120, U+2126, U+212E, U+2153-2154, U+215B-215E, U+2190, U+2192, U+2202, U+2205-2206, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25A0, U+25B2-25B3, U+25B6-25B7, U+25BC-25BD, U+25C0-25C1, U+25C6, U+25CA, U+FB00-FB04;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/be-vietnam-pro-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-121, U+126-12B, U+12E-130, U+139-13A, U+13D-13E, U+141-144, U+147-148, U+14C-14D, U+150-151, U+154-155, U+158-15B, U+15E-16B, U+16E-17E, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+2C7, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/be-vietnam-pro-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/be-vietnam-pro-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+307, U+30A-30C, U+312, U+326-328, U+2021, U+2030, U+2070, U+2074-2079, U+2080-2089, U+215B-215E, U+2248, U+2260, U+2264-2265;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/be-vietnam-pro-latin-ext-700-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-121, U+126-12B, U+12E-130, U+139-13A, U+13D-13E, U+141-144, U+147-148, U+14C-14D, U+150-151, U+154-155, U+158-15B, U+15E-16B, U+16E-17E, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+2C7, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/be-vietnam-pro-latin-700-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/be-vietnam-pro-extra-700-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+307, U+30A-30C, U+312, U+326-328, U+2021, U+2030, U+2070, U+2074-2079, U+2080-2089, U+215B-215E, U+2248, U+2260, U+2264-2265;
+}
+*{box-sizing:border-box;min-width:0}
+:root{--navy:#123460;--blue:#105bc4;--teal:#006d67;--line:#d4e3f6;--display:'Baloo 2 Variable',Arial,sans-serif}
+body{margin:0;color:var(--navy);background:#f3f8ff;font:17px/1.55 'Be Vietnam Pro',Arial,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}
+header{background:white;border-bottom:1px solid var(--line);margin-bottom:26px}
+header .wrap{min-height:80px}
+.row,nav,.actions,.brand,.tag,.shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.row{justify-content:space-between}
+button,a,select,input,summary{font:inherit;font-weight:700;min-height:48px;min-width:48px;max-width:100%;border:1px solid #bdd3ed;border-radius:14px;padding:9px 16px;color:#134e9d;background:white;cursor:pointer;text-decoration:none}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.35}
+button:hover,a:hover,summary:hover,nav [aria-current],.stop[aria-current]{background:#e3f1ff;color:#084fae;border-color:#88b6ed}
+button:disabled{color:#5b708c;background:#edf2f7;cursor:default}
+:focus-visible{outline:4px solid #a34500;outline-offset:3px}
+h1:focus{outline:none}
+.brand,nav button,.plain{border:none;background:transparent}
+.brand{font:800 35px/1 var(--display);padding:0;color:#105bc4;gap:6px;letter-spacing:-1px}
+.brand svg{width:45px}.brand span{color:#007872}
+nav button{color:#36506e}
+.icon{width:23px;height:23px;vertical-align:-5px;flex:none}
+h1,h2,h3{font-family:var(--display);line-height:1.17;margin:12px 0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(34px,4vw,52px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:25px}
+b,.correct{color:var(--teal)}
+.hero{position:relative;isolation:isolate;background:linear-gradient(115deg,#e1f5ff,#beebff 65%,#99dafa);border-radius:30px;display:flex;align-items:center;justify-content:space-between;padding:28px 5%;min-height:225px;overflow:hidden;border:1px solid #c0e2fc}
+.hero:after,.hero:before{content:"";position:absolute;z-index:-1;border-radius:50% 50% 0 0;bottom:-120px;right:-8%;width:42%;height:200px;background:#83dcd6;transform:rotate(-12deg)}
+.hero:before{right:12%;bottom:-146px;background:#a1e7c6;transform:rotate(9deg)}
+.hero h1{margin:10px 0 4px;font-size:clamp(34px,4.4vw,61px);letter-spacing:-1.4px}
+.hero strong{white-space:nowrap}
+.hero{background:radial-gradient(ellipse 16% 64% at 81% 45%,#fff9,transparent),linear-gradient(115deg,#e1f5ff,#beebff 65%,#99dafa)}.sky{position:absolute;right:8%;top:3%;height:94%;width:23%;display:grid;place-items:center;mix-blend-mode:multiply}
+.sky img{height:100%;width:100%;object-fit:contain;position:absolute}
+.sky i{font-style:normal;position:absolute;top:14%;left:-12%;color:#ffb900;font-size:44px;transform:rotate(14deg)}
+.sky i:last-child{left:99%;top:46%;font-size:34px}
+.tag{display:inline-flex;width:fit-content;background:#dcf8f0;padding:6px 14px;border-radius:99px;font-size:16px;gap:7px}
+.hero .tag{background:#fff3c3;color:#704600}
+.layout,div.parents,.step,.route,.grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.layout{grid-template-columns:1.95fr 1fr}
+.card{margin:20px 0;padding:28px;background:white;border:1px solid var(--line);border-radius:25px;box-shadow:0 5px 0 #dfecfc80,0 10px 26px #16498306}
+.start .row{justify-content:start}.preview{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.preview h2{font-size:clamp(32px,3.5vw,46px);margin:14px 0 4px}
+.paint{width:210px;max-width:100%;display:block;margin:auto}
+.preview .paint{width:29%;margin:0}
+.first,.task,.example,.invite,.screen,.paper,.slide,#notice:not(:empty){background:#edf6ff;border-radius:16px;padding:15px 18px;margin:14px 0 20px}
+.first b{margin-right:6px}
+.primary{background:var(--blue);color:white;box-shadow:0 4px 0 #083f96;border:none}
+.primary:hover{background:#084ca9;color:white}
+.launch{min-height:57px;font-size:19px;padding:12px 26px;gap:18px}
+progress{appearance:none;width:100%;height:13px;border:0;background:#e2edfc;border-radius:20px;margin:14px 0 20px}
+progress::-webkit-progress-bar{background:#e2edfc;border-radius:20px}
+progress::-webkit-progress-value,.bar{background:#008478;border-radius:20px}
+.tools label{font-weight:700}.tools select,input{width:100%;margin:8px 0 16px}
+.shortcuts button{width:100%;justify-content:start;background:#edf6ff;border-color:transparent}
+.shortcuts button:last-child,.gameBtn{background:#fff2ca;color:#704600;border-color:#f4d485}
+.shortcuts button:hover,.gameBtn:hover{border-color:#105bc4}
+.plain,footer,small{font-size:15px;color:#435e7d}
+footer{text-align:center;margin:30px 0}
+#notice:not(:empty),.task,input,.invite{background:#fff2ca}
+.title{margin-top:18px}.title img{width:80px;mix-blend-mode:multiply}.title>div{flex:1}
+.title h1{margin:4px 0}
+.question{font-size:20px;margin:8px 0 16px}
+.step{grid-template-columns:1.4fr 1fr;align-items:start}
+.step h2{font-size:clamp(24px,2.3vw,31px);line-height:1.34;text-wrap:pretty}
+.example{margin:0;text-align:center}
+.example>div{margin:12px auto 0}
+.invite,.paper,.slide{border:2px solid #b4d6f5;background:white}
+.paper{text-align:left}.invite{background:#fff2ca;border:3px dashed #ecaf55}
+.slide{margin:6px;padding:8px}
+table{border-collapse:collapse;width:100%;background:white;margin:8px auto}
+td,th{border:1px solid #bed3ed;padding:4px}th{background:#123460;color:white}td:last-child{background:#fff2ca}
+.chart{display:flex;align-items:end;justify-content:space-around;font-size:15px}
+.chart b{background:#105bc4;color:white;display:block;border-radius:6px 6px 0 0}
+code{font:700 18px/1.6 Consolas,monospace}
+details,.practice,.actions{margin:14px 0}
+summary{padding:10px;background:#f3f8ff;margin-bottom:8px}
+.route,.grid{grid-template-columns:repeat(3,1fr);margin:22px 0}
+.route .card,div.parents .card{margin:0;padding:20px}
+.route h2{font-size:26px}.stop{text-align:left;justify-content:start;width:100%;margin:5px 0;padding:12px}.stop small{display:block;font-weight:400;margin-top:4px}
+div.parents .icon:first-child:not(a *){width:46px;height:46px;color:var(--teal)}
+.arena{height:180px;position:relative;background:#dff3ff;border-radius:14px}
+.hit{position:absolute;width:56px;height:56px;border-radius:50%;font-size:28px;background:#ffd046;color:#123460}
+.board button{margin:3px}.keys{display:flex;flex-wrap:wrap}.keys button{padding:6px}
+.bar{height:12px;margin:4px 0}
+.game p{color:var(--teal);font-weight:700}
+.show header{display:none}.show{background:white;font-size:22px}.show .wrap{max-width:1440px;padding-top:14px}.show .step h2{font-size:clamp(27px,3vw,40px)}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(max-width:960px){
+ .layout{grid-template-columns:1.5fr 1fr}.card{padding:20px}.route{grid-template-columns:1fr 1fr}
+ .hero{min-height:180px}.wrap{padding:0 16px}.step{grid-template-columns:1fr 1fr}
+ nav button{padding:9px}.tools select{padding:8px}.grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ header{margin-bottom:12px}header .wrap{justify-content:center;padding:6px 4px;gap:2px}
+ nav{gap:2px;width:100%;justify-content:center}nav button{font-size:15px;gap:4px;padding:6px;min-height:44px}
+ nav .icon{width:18px}.brand{font-size:29px}.brand svg{width:36px}
+ .wrap{padding:0 12px}.layout,div.parents,.step,.route{grid-template-columns:1fr;gap:14px}
+ .hero{padding:16px;min-height:0;border-radius:22px}.hero h1{font-size:33px;line-height:1.02;letter-spacing:-.5px;max-width:62%;margin:8px 0}
+ .hero span{font-size:14px}.sky{width:35%;right:3%;height:72%;top:6%}.sky i{font-size:22px}.sky i:last-child{display:none}
+ .hero:after,.hero:before{bottom:-174px}
+ .layout{margin-top:12px}.layout .card{margin:0}.card{padding:16px;border-radius:20px}
+ .start .row{gap:8px;font-size:15px}.tag{font-size:14px;padding:4px 9px}
+ .preview h2{font-size:30px}.preview{font-size:15px}.preview .paint{width:26%}
+ .first{margin:12px 0;padding:12px}.launch{width:100%;min-height:50px;font-size:18px}
+ .tools{grid-row:1;padding:12px 16px;display:contents}
+ .tools .row{grid-row:1;padding:0 5px}.tools progress{grid-row:2;margin:-6px 0 0}.tools label{display:flex;align-items:center;font-size:15px;gap:8px;justify-content:space-between}
+ .tools select{width:auto;margin:0;font-size:15px}.shortcuts button{flex:1;padding:8px;font-size:15px}
+ .title img{width:56px}.title b{font-size:15px}.question{font-size:18px}
+ .toolbar{gap:6px}.toolbar button,.toolbar select{font-size:15px;padding:7px}.toolbar select{order:3;width:100%}
+ .example{padding:10px}td,th{padding:3px 1px;font-size:15px}
+ .grid{gap:8px}.grid button{padding:8px;font-size:16px}
+ .show{font-size:18px}div.parents{margin-top:18px}
+ button,a{padding:9px 11px}.row{gap:8px}.bottom{margin-top:18px}
+}
+@media(max-width:380px){nav .icon{display:none}.hero span{font-size:13px}.tools label{flex-wrap:wrap}.row button{font-size:15px}.title img{display:none}.chart{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;animation:none;transition:none}}
+
+.brand{line-height:1.25;flex-wrap:nowrap}.sky i:last-child{left:88%}.sky i{line-height:1}.sky{overflow:visible}
+.brand{min-height:56px;flex:none;padding:0 3px}.brand svg{height:45px}@media(max-width:760px){.brand{min-height:44px}.brand svg{height:36px}}
+</style></head>
+<body>
+<header><div class="wrap row"><button class="brand" onclick="render('home')" aria-label="Sao Kids về trang đầu">
+<svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#ffcb36" stroke="#efa11d" stroke-width="2" d="M20 6Q24 -1 28 6L33 15 43 17Q49 18 44 24L37 31 38 41Q39 47 33 44L24 39 14 44Q8 46 10 39L11 30 4 23Q0 17 6 16L16 15Z"/><path stroke="#123460" fill="none" stroke-linecap="round" stroke-width="3" d="M18 21v3m12-3v3m-9 4q3 4 6 0"/></svg>Sao <span>Kids</span></button><nav></nav></div></header>
+<div class="wrap"><div id="notice" role="status"></div><div id="live" class="sr" role="status"></div>
+<main></main><footer></footer></div>
+<template id="robot"><img src="Robot-Sao.png" alt="Robot Sao cầm bút chì vàng"></template>
+<script src=downloads.js></script><script>
+const data=[["Vẽ biển hiệu", "Sao muốn mở quầy bánh. Em sẽ vẽ gì để bạn nhận ra quầy từ xa?", "Mở Paint, chọn Hình dạng rồi chọn hình tròn.", "Kéo chéo trên nền trắng. Chọn thùng sơn và bấm vào trong vòng tròn.", "Thêm một chiếc bánh nhỏ. Nhấn Ctrl+Shift+S, chọn PNG và lưu tên Bien-hieu.", "Cả nền đổi màu? Hoàn tác bằng Ctrl+Z, tìm chỗ hở rồi tô lại.", "Vẽ chiếc bánh tròn trên chiếc đĩa.", "Ghép bốn hình, sửa một nét rồi đổi màu bánh.", "Bạn có nhận ra món ăn khi em chưa nói tên?", "Hãy chỉ một vật có thể vẽ bằng hai hình.", "Tranh PNG mở lại được, có ít nhất hai vùng màu.", "Bien-hieu.png"], ["Thư mất dấu", "Sao viết “Be ve ca”. Em hiểu câu ấy theo mấy cách?", "Mở Notepad. Kiểm tra bộ gõ đang ở chế độ tiếng Việt, kiểu Telex.", "Gõ “Bes vex cas” để được “Bé vẽ cá”. Dùng Shift cho chữ đầu câu.", "Xuống dòng bằng Enter. Sửa một dấu bằng Backspace rồi lưu Thu.txt với UTF-8.", "Nếu hiện nguyên chữ s ở cuối, kiểm tra chế độ V và thử lại trong dòng mới.", "Gõ “Bé vẽ cá. Cá màu đỏ.”", "Viết bốn câu giới thiệu một món có tên tiếng Việt. Sửa hai lỗi.", "Nếu xóa nhầm cả câu, em dùng phím nào?", "Gõ lại tên món yêu thích mà không nhìn mẫu.", "Ctrl+Z khôi phục được câu vừa xóa. Đóng rồi mở lại vẫn còn dấu.", "Thu.txt"], ["Kho báu bí mật", "Ảnh chiếc bánh lẫn trong thư. Làm thế nào để ngày mai tìm được trong một phút?", "Mở File Explorer bằng Windows+E. Trong thư mục luyện tập, nhấn Ctrl+Shift+N và đặt tên Quay-Sao.", "Chọn tranh, nhấn Ctrl+C, mở Quay-Sao rồi nhấn Ctrl+V. Lặp lại với thư.", "Đóng cửa sổ rồi tìm lại cả hai tệp. Khi có người lạ xin ảnh riêng, dừng và báo người lớn.", "Không thấy tranh? Tìm Bien-hieu trong thư mục luyện tập, xem đường dẫn trước khi chép.", "Cất hai tệp và mở lại từng tệp.", "Tạo hai thư mục con Anh và Thu. Đổi tên bản sao bằng chuột phải, chuyển về đúng chỗ.", "Một người hứa tặng quà nếu em gửi ảnh nhà. Em làm gì?", "Vẽ sơ đồ chỗ cất bài. Bỏ qua mọi thông tin cá nhân.", "Mở đúng tranh và thư. Từ chối gửi ảnh, báo người lớn tin cậy.", "Quay-Sao"], ["Nhật ký mở quầy", "Một bạn chưa từng tới hội chợ. Em muốn kể điều gì trước tiên?", "Mở Word, tạo tài liệu trống. Gõ “Quầy Bánh Sao”, Enter và viết lời giới thiệu.", "Chọn riêng tiêu đề, nhấn Ctrl+B rồi Ctrl+E. Căn trái phần thân bằng Ctrl+L.", "Đọc lại tên món và lý do chọn. Lưu Gioi-thieu.docx vào Quay-Sao.", "Cả đoạn bị in đậm? Chọn đúng phần thân rồi nhấn Ctrl+B để tắt.", "Viết ba câu về tên quầy, món chính và lý do em thích.", "Chia 5–6 câu thành hai đoạn. Thêm lời mời ở câu cuối.", "Bạn nghe xong có kể lại được quầy bán gì không?", "Thử nói lời giới thiệu bằng một câu.", "Tiêu đề tách riêng, nội dung đủ ba ý và còn chỉnh sửa được.", "Gioi-thieu.docx"], ["Thiệp mời", "Khách chỉ nhìn thiệp một lúc. Em đặt giờ mở cửa ở đâu?", "Trong Word, gõ “Mời bạn ghé Quầy Bánh Sao” và “9 giờ • Sân Mây” trên hai dòng.", "Chọn Chèn (Insert) → Ảnh (Pictures) → Thiết bị này. Chọn tranh B01.", "Kéo góc ảnh để thu nhỏ. Đặt ảnh cùng dòng với chữ, kiểm tra thông tin rồi lưu Thiep.docx.", "Nếu ảnh đẩy giờ sang trang sau, thu nhỏ ảnh từ góc và bỏ dòng trống.", "Thay lời mời trong mẫu và chèn một ảnh.", "Tự sắp xếp thiệp. Ghi nguồn “Tranh em vẽ” nếu đúng.", "Vì sao mình không in số điện thoại thật lên thiệp lớp?", "Nhờ người nhà đọc giờ trên bản nháp giấy.", "Đọc được giờ và tên quầy trong 5 giây. Không có dữ liệu riêng.", "Thiep.docx"], ["Lịch trực quầy", "Hai bạn cùng đến lúc mở quầy, nhưng lúc dọn lại chẳng có ai. Em sửa lịch thế nào?", "Trong Word chọn Chèn → Bảng. Tạo 4 hàng gồm một hàng tiêu đề và ba ca.", "Ghi Ca và Việc. Dùng Tab sang ô kế. Nhập các việc mở quầy, bán hàng và dọn.", "Kéo đường chia cột cho vừa chữ. Lưu Lich.docx rồi chọn Lưu dưới dạng PDF.", "Thừa một hàng do nhấn Tab ở ô cuối? Hoàn tác ngay một lần.", "Hoàn thiện 2 cột, 3 ca. Nhờ thầy hỗ trợ xuất PDF.", "Dùng 3 cột và 5 hàng gồm tiêu đề. Thêm người trực bằng biệt danh.", "Nếu đổi giờ nghỉ, em phải kiểm tra những ca nào?", "Lập lịch ba việc cho sáng chủ nhật trên giấy.", "Tìm được ca dọn quầy trong cả bản Word và PDF. Chữ không bị cắt.", "Lich.docx"], ["Cửa hàng tí hon", "Ba chiếc bánh giá 5.000 đồng mỗi chiếc. Khách đưa 20.000 đồng có đủ không?", "Mở trang Quay. A là món, B là số lượng, C là đơn giá, D là thành tiền.", "Nhập B2 là 3 và C2 là 5000. Tại D2 gõ =B2*C2 rồi Enter.", "Kéo chấm ở góc dưới bên phải D2 xuống các dòng hàng. Lưu bản Bang-gia.xlsx.", "Nếu thấy ####, kéo rộng cột. Nếu ra lỗi giá trị, xóa chữ “đồng” khỏi ô số.", "Điền 3 dòng. Cùng thầy kiểm tra phép nhân đầu tiên.", "Điền 5 dòng và kiểm tra D6 có tham chiếu B6, C6.", "Đổi số lượng có làm thay đổi đơn giá không?", "Tính nhẩm tiền hai chiếc bánh cùng giá.", "D2 bằng 15.000 đồng. Khách còn 5.000 đồng. Bảng 3 món có tổng 39.000, 5 món có tổng 63.000.", "Bang-gia.xlsx"], ["Heo đất biết tính", "Sao muốn mua bộ ghép hình 100.000 đồng. Em giúp Sao tính số tiền còn thiếu nhé.", "Mở trang Heo. Nhập 5000, 10000, 5000, 15000, 10000 vào B2 đến B6.", "Tại B7 gõ =SUM(B2:B6). Nhập 100000 vào B8. Tại B9 gõ =B8-B7.", "Đổi B2 thành 25000, đọc lại số còn thiếu rồi hoàn tác. Về Quay, cộng cột D bằng SUM.", "Tổng bị thiếu ngày cuối? Chọn B7, kiểm tra vùng kết thúc tại B6 rồi Enter.", "Tính tổng 5 ngày. Cộng D2 đến D4 ở Quay cùng thầy.", "Sửa công thức =SUM(B2:B5) và cộng D2 đến D6 ở Quay.", "Vì sao thêm 20.000 đồng mà số còn thiếu lại giảm?", "Tự nghĩ một mục tiêu giả định và hai khoản tiết kiệm.", "Ban đầu có 45.000, thiếu 55.000. Sau thay đổi có 65.000, thiếu 35.000 đồng.", "Bang-gia.xlsx"], ["Món được yêu thích", "Chỉ còn chỗ treo một biển quảng cáo. Em chọn món nào dựa trên phiếu bầu?", "Mở trang Phieu. Nhập lượt chọn theo thứ tự 8, 12, 5 cho ba món đầu. Hai món sau có 7 và 10 lượt.", "Chọn từ A1 đến B4 hoặc B6 tùy nhóm. Chọn Chèn → Biểu đồ cột → Cột nhóm.", "Đặt tên “Món được yêu thích”. Đọc số phiếu trên bảng rồi so với cột cao nhất.", "Nếu tên món thành số 1, 2, 3, chọn lại cả cột A và hàng tiêu đề.", "Tạo 3 cột và đọc đúng món được chọn nhiều nhất.", "Tạo 5 cột. Tìm chênh lệch giữa món cao nhất và thấp nhất.", "Nếu món đứng cuối được thêm 8 phiếu, kết quả đổi ra sao?", "Vẽ 3 cột thể hiện số bút ở ba hộp giả định.", "Sữa đứng đầu với 12 phiếu, hơn Táo 7 phiếu. Thêm 8 thì Táo có 13 phiếu.", "Bang-gia.xlsx"], ["Kể chuyện gian hàng", "Nếu chỉ có một phút giới thiệu quầy, em sẽ kể ba điều gì?", "Mở PowerPoint. Tạo trang đầu có tên quầy. Nhấn Ctrl+M để thêm trang.", "Chèn hình món nổi bật ở trang hai. Ghi giá bán trên trang ba theo cột C của Quay.", "Nhấn F5 để kể thử. Dùng phím mũi tên chuyển trang và Esc để thoát. Lưu Ke-chuyen.pptx.", "Nếu lỡ ghi tổng tiền thay cho đơn giá, mở Quay và tìm cột C cùng dòng món.", "Hoàn thiện 3 trang và tập nói với bạn.", "Thêm một trang biểu đồ và một trang lời mời. Trở về trang giá khi bạn hỏi.", "Vì sao em chọn giới thiệu món này?", "Tập nói một lần không đọc nguyên văn.", "Trình chiếu chạy được. Nếu chọn Sữa, giá là 10.000 đồng mỗi hộp.", "Ke-chuyen.pptx"], ["Áp phích hội chợ", "Từ cuối lớp, bạn có đọc được giá món bán chạy nhất không?", "Tạo một trang PowerPoint trống. Gõ tên món và giá, đặt chữ đậm trên nền sáng.", "Chèn tranh của em. Để khoảng trống quanh giá. Nhờ bạn xem trong 5 giây.", "Lưu bản sửa được, sau đó Lưu dưới dạng PNG và chọn chỉ trang hiện tại. Mở ảnh kiểm tra.", "Nếu ảnh bị méo, hoàn tác và kéo từ góc. Nếu chữ chìm, dùng màu đậm hơn.", "Sửa tên, giá và hình trong mẫu. Xuất ảnh cùng thầy.", "Tự dàn trang, hỏi ý kiến bạn rồi sửa một chi tiết trước khi xuất.", "Em đã bỏ bớt điều gì để khách nhìn giá nhanh hơn?", "Thử vẽ lại áp phích bằng hai màu.", "Bạn nêu đúng tên món và đơn giá. Không dùng địa chỉ hoặc số điện thoại thật.", "Ap-phich.png"], ["Hội chợ tuổi thơ", "Khách đổi số lượng ngay lúc thanh toán. Em có thể cập nhật đơn hàng mà vẫn giữ đúng giá không?", "Mở lời giới thiệu, bảng giá, bài trình chiếu và áp phích trong thư mục quầy.", "Đổi số lượng Sữa từ 2 thành 3. Kiểm tra thành tiền và tổng. Khôi phục đơn cũ.", "Trình bày trước lớp, trả lời một câu hỏi rồi lưu bài và đóng ứng dụng.", "Thiếu tệp? Tìm theo tên trong thư mục quầy. Nếu dùng bản dự phòng, nói rõ phần mình đã tự làm.", "Mở đủ bốn sản phẩm. Nói 1–2 phút theo thẻ gợi ý.", "Đối chiếu ba nơi ghi giá, sửa một lỗi và nói 2–3 phút.", "Nếu đơn giá đổi thật, những tệp nào phải sửa?", "Kể cho người thân nghe một lỗi em đã tự sửa.", "Sữa thành 30.000 đồng, tổng tăng 10.000. Đơn giá trên bảng, slide và poster vẫn là 10.000 đồng.", "Quay-Sao"]], single=false
+const storageKey='saokids2'
+const fresh=()=>({version:2,age:0,i:0,step:0,done:[],started:false})
+let state=fresh(), guest=false, warning='', canSave=true
+const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
+function save(){
+  if(guest||presenting||!canSave)return
+  try{localStorage.setItem(storageKey,JSON.stringify(state))}
+  catch{temporary()}
+}
+function temporary(){
+  canSave=false
+  warning='Không lưu được trên máy này. Em vẫn học được đến khi tải lại hoặc đóng trang.'
+  const note=document.querySelector('#notice')
+  if(note)note.textContent=warning
+}
+function readProgress(){
+  let raw,legacy
+  try{
+    raw=localStorage.getItem(storageKey)
+    if(raw===null)legacy=localStorage.getItem('saokids1')
+  }catch{return temporary()}
+  try{
+    if(raw===null&&legacy==null)return
+    const old=raw===null, obj=JSON.parse(old?legacy:raw)
+    const list=old?obj:obj.done
+    if(!Array.isArray(list))throw Error()
+    const done=[...new Set(list.filter(n=>valid(n,12)))]
+    if(old){
+      const next=data.findIndex((_,j)=>!done.includes(j))
+      state={...fresh(),done,i:next<0?11:next,started:!!done.length}
+    }else{
+      if(obj.version!==2||!valid(obj.i,12)||!valid(obj.step,3)||!valid(obj.age,2)||typeof obj.started!=='boolean')throw Error()
+      state={version:2,i:obj.i,age:obj.age,step:obj.step,started:obj.started,done}
+    }
+    if(list.length!==done.length)warning='Đã giữ các dấu hợp lệ và bỏ mục trùng hoặc sai.'
+    if(old||warning)save()
+  }catch{warning='Không đọc được tiến độ cũ. Em có thể học lại và lưu tiến độ mới.'}
+}
+function move(i,step=0){
+  if(i===12)return render('summary')
+  if(!valid(i,12)||!valid(step,3))return
+  const same=(page==="lesson"||presenting)&&state.i===i&&state.step!==step
+  Object.assign(state,{i,step,started:true})
+  save()
+  render(presenting?'show':'lesson',same&&!presenting?'current-step':null)
+}
+function mark(){
+  const {i,done}=state
+  state.done=done.includes(i)?done.filter(x=>x!==i):[...done,i]
+  save()
+  render('lesson','mark')
+}
+function shared(){
+  guest=true
+  state=fresh()
+  render('home')
+}
+function reset(){
+  if(!confirm('Xóa tiến độ tự đánh dấu và trở về buổi 1 trên trình duyệt này?'))return
+  state=fresh()
+  warning=''
+  canSave=true
+  save()
+  render('home')
+}
+
+const paths={
+ mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v4',
+ keys:'M2 5h20v14H2zM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8',
+ folder:'M2 5h8l2 3h10v12H2zM2 11h20',
+ doc:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5',
+ table:'M3 4h18v16H3zM3 9h18M3 14h18M10 9v11',
+ chart:'M3 3v18h18M8 16v-5M13 16V5M18 16V9',
+ slide:'M2 4h20M4 4v12h16V4M12 16v5M9 21h6M10 7l5 3-5 3z',
+ mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6',
+ map:'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15',
+ game:'M8 6h8q4 0 5 6l1 6q-1 4-6-2H8q-5 6-6 2l1-6q1-6 5-6zM6 11h4M8 9v4M15 12h.1M18 10h.1',
+ user:'M3 9l9-5 9 5-9 5zM6 11v6q6 4 12 0v-6M21 9v7',
+ heart:'M12 21 4 13C-3 5 7 0 12 7 17 0 27 5 20 13Z',
+ next:'M4 12h16M13 5l7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',
+ check:'M4 12l5 5L20 6',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+ star:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z'}
+const icon=k=>k?`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`:''
+const symbols='mouse keys folder doc doc table table table chart slide slide mic'.split(' ')
+const products=['Biển hiệu cho quầy bánh','Lá thư tiếng Việt','Thư mục của em','Lời giới thiệu quầy','Thiệp mời hội chợ','Lịch trực Word và PDF','Bảng giá tự tính','Bảng tiết kiệm','Biểu đồ phiếu bầu','Bài trình chiếu','Áp phích PNG','Bộ bốn sản phẩm']
+const checks=[
+ ['Em thấy công cụ hình bầu dục được chọn.','Màu nằm gọn trong đường viền.','Mở lại tranh, em thấy ít nhất hai vùng màu.'],
+ ['Bộ gõ hiện chữ V.','Có dấu sắc ở é, á và dấu ngã ở ẽ.','Mở lại thư vẫn còn đủ dấu.'],
+ ['Có thư mục mới tên Quay-Sao.','Bản gốc vẫn ở chỗ cũ.','Em mở lại được cả tranh và thư.'],
+ ['Tên quầy ở một dòng riêng.','Chỉ tiêu đề đậm và ở giữa.','Em mở lại và sửa được lời giới thiệu.'],
+ ['Giờ và nơi hẹn ở dòng thứ hai.','Em nhìn thấy đúng tranh đã vẽ.','Bạn đọc được giờ và tên quầy trong 5 giây.'],
+ ['Hàng đầu dành cho tên cột.','Ca nào cũng có việc.','Mở PDF và tìm ca dọn, chữ không bị cắt.'],
+ ['Dòng đầu có đủ bốn tên cột.','D2 hiện 15.000.','Bấm ô cuối cột tiền của món, số dòng trong công thức khớp với dòng em chọn.'],
+ ['Có đủ năm khoản, ô cuối là B6.','B7 hiện 45.000 và B9 hiện 55.000.','Sau hoàn tác, B2 lại là 5.000.'],
+ ['Mỗi món đi với một số phiếu.','Mỗi món có một cột và tên ở dưới.','Cột cao nhất khớp số lớn nhất trong bảng.'],
+ ['Có hình thu nhỏ của trang mới.','Giá trên trang ba trùng đơn giá ở cột C.','Em chuyển trang và thoát được.'],
+ ['Nhìn từ xa vẫn rõ giá.','Hình không che chữ hoặc bị méo.','Ảnh mở được và không có thông tin riêng.'],
+ ['Em mở được cả bốn tệp.','Tổng tăng 10.000 đồng rồi trở về như cũ.','Em giải thích được vì sao đơn giá không đổi.']]
+const goods=['Bánh','Sữa','Táo','Nước','Kẹo'], votes=[8,12,5,7,10]
+const files4=['Gioi-thieu.docx','Bang-gia.xlsx','Ke-chuyen.pptx','Ap-phich.png']
+function table(rows){
+ return '<table>'+rows.map((r,i)=>'<tr>'+r.map(x=>i?`<td>${x}</td>`:`<th>${x}</th>`).join('')+'</tr>').join('')+'</table>'
+}
+function picture(){
+ return `<svg class="paint" viewBox="0 0 250 180" role="img" aria-label="Bánh tròn tô vàng trong viền kín trên đĩa xanh">
+ <ellipse cx="121" cy="158" rx="100" ry="10" fill="#c2ddfa"/>
+ <g transform="rotate(-8 115 90)" stroke-linejoin="round">
+ <rect x="24" y="22" width="181" height="134" rx="14" fill="white" stroke="#598de7" stroke-width="5"/>
+ <path d="M26 47h177" stroke="#598de7" stroke-width="4"/>
+ <circle cx="40" cy="35" r="5" fill="#ff8076"/><circle cx="55" cy="35" r="5" fill="#ffca32"/><circle cx="70" cy="35" r="5" fill="#28c59d"/>
+ <circle cx="112" cy="101" r="47" fill="#95e4f4" stroke="#268ad6" stroke-width="3"/>
+ <circle cx="112" cy="101" r="36" fill="#ffcb63" stroke="#ae6027" stroke-width="4"/>
+ ${[[92,87],[118,80],[101,115],[130,110],[116,125],[109,98],[135,94]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#834128"/>`).join('')}</g>
+ <g transform="rotate(32 193 90)" stroke="#194786" stroke-width="3"><rect x="181" y="18" width="24" height="97" rx="10" fill="#ffbe26"/><path fill="#d4ebff" d="M181 99h24v19h-24z"/><path fill="#1671ec" d="M181 118h24q11 29-20 41 6-10-4-20-5-9 0-21Z"/></g>
+ <path fill="#ffb614" d="M20 74l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM224 113l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></svg>`
+}
+function example(i,s){
+ const g=state.age,n=g?5:3
+ switch(i){
+ case 0:return picture()+['Hình dạng → Bầu dục','Giữ Shift khi kéo để được hình tròn.','Tam → Bien-hieu.png'][s]
+ case 1:return ['V · Telex','Bes vex cas → <b>Bé vẽ cá</b>','Tam → Thu.txt · UTF-8'][s]
+ case 2:return `${icon('folder')} Quay-Sao<br>├ ${g?'Anh → ':''}Bien-hieu.png<br>└ ${g?'Thu → ':''}Thu.txt`
+ case 3:return '<div class="paper"><center><b>Quầy Bánh Sao</b></center>Quầy em có bánh giòn. Em thích mùi bơ thơm.</div>'
+ case 4:return '<div class="invite">Mời bạn ghé Quầy Bánh Sao<br>'+picture()+'<b>9 giờ • Sân Mây</b></div>'
+ case 5:return table([['Ca','Việc','Bạn'],['1','Mở quầy','Mây'],['2','Bán hàng','Sóc'],...(g?[['3','Kiểm hàng','Na']]:[]),[g?4:3,'Dọn','Bắp']].map(r=>r.slice(0,g?3:2)))
+ case 6:return table([['A','B','C','D'],...goods.slice(0,n).map((x,j)=>[x,[3,2,1,2,4][j],[5000,10000,4000,6000,3000][j],[15000,20000,4000,12000,12000][j]])])+'<code>D2 =B2*C2</code>'
+ case 7:return table([['Ô','Khoản','Số tiền (đ)'],...['Hai','Ba','Tư','Năm','Sáu','Tổng','Mục tiêu','Còn thiếu'].slice(0,s?8:5).map((x,j)=>['B'+(j+2),x,[s===2?'25.000':'5.000','10.000','5.000','15.000','10.000',s===2?'65.000':'45.000','100000',s===2?'35.000':'55.000'][j]])])+ (s===2?`Trước khi hoàn tác<br><code>Quay · =SUM(D2:D${n+1})</code>`:'')
+ case 8:return table([['Món','Số phiếu'],...goods.slice(0,n).map((x,j)=>[x,votes[j]])])+'Món được yêu thích<div class="chart">'+goods.slice(0,n).map((x,j)=>`<div><b style="height:${votes[j]*7}px">${votes[j]}</b>${x}</div>`).join('')+'</div>'
+ case 9:return ['Quầy Bánh Sao','🥛 Sữa','10.000 đ / hộp','Biểu đồ phiếu bầu','Mời bạn ghé quầy!'].slice(0,n).map((x,j)=>`<div class="slide">${j+1} · ${x}</div>`).join('')
+ case 10:return '<div class="invite"><b>QUẦY BÁNH SAO</b><br>🥛 Sữa<h2>10.000 đ / hộp</h2></div>'
+ case 11:return files4.map(x=>'<div>'+icon('doc')+' '+x+'</div>').join('')+(s===1?'3 × 10.000 = 30.000 đ':'')
+ }
+}
+
+const games=['Bắt sao','Bàn phím','Gõ có dấu','Đố vui','Tính tiền','Phiếu bầu']
+const gameIcons=['mouse','keys','doc','star','table','chart']
+const embedded={'0-0':0,'1-0':1,'1-1':2,'2-2':3,'6-1':4,'7-2':4,'8-2':5}
+const questions=[
+ ['Người lạ xin ảnh riêng. Em sẽ làm gì?','Dừng và báo người lớn','Gửi ngay','Ảnh có thể để lộ thông tin riêng.'],
+ ['Phím nào giúp hoàn tác?','Ctrl + Z','Ctrl + S','Ctrl + Z hủy thao tác vừa làm.'],
+ ['Hai hộp sữa giá 10.000 đồng mỗi hộp có tổng bao nhiêu?','20.000 đồng','10.000 đồng','Cần nhân đơn giá với 2.'],
+ ['Hàm nào tính tổng?','SUM','MAX','SUM cộng các số, MAX tìm số lớn nhất.'],
+ ['Lưu bài bằng phím nào?','Ctrl + S','Ctrl + C','Ctrl + S lưu bài, Ctrl + C sao chép.']]
+let useKey=null
+function gameButton(j){return btn(games[j],`play(${j},this)`,gameIcons[j],'gameBtn')}
+function play(j,trigger,round=0){
+ useKey=null
+ const box=trigger.closest('.practice').querySelector('.game')
+ document.querySelectorAll('.game').forEach(el=>el.replaceChildren())
+ box.innerHTML=`<h3 tabindex="-1">${games[j]}</h3><div class="board"></div><p role="status"></p>${btn('Chơi lại','play('+j+',this)')}`
+ const board=box.querySelector('.board'), msg=box.querySelector('p'), say=t=>msg.textContent=t
+ box.querySelector('h3').focus()
+ if(j===0){
+   board.innerHTML='Đưa con trỏ vào ngôi sao rồi bấm 5 lần, mỗi lần ở một chỗ.<div class="arena"><button aria-label="Sao" class="hit">★</button></div>'
+   let count=0
+   board.querySelector('button').onclick=function(){
+     if(++count===5){this.parentNode.remove();say('Em bắt đủ 5 sao rồi! Con trỏ nằm trong hình khi em bấm.');return}
+     this.style.left=Math.random()*(this.parentNode.clientWidth-60)+'px'
+     this.style.top=Math.random()*110+'px'
+     say('Đã bắt '+count+'/5 sao.')
+   }
+ }else if(j===1){
+   board.innerHTML='Tìm chữ để ghép SAO. Em có thể bấm trên màn hình hoặc gõ phím.<div class="screen"></div><div class="keys">'+[...'QWERTYUIOPASDFGHJKLZXCVBNM','Xóa'].map(c=>'<button>'+c+'</button>').join('')+'</div>'
+   let word=''
+   useKey=c=>{
+     word=c==='Xóa'?word.slice(0,-1):(word+c).slice(0,3)
+     board.querySelector('.screen').textContent=word||'…'
+     say(word==='SAO'?'Chính xác! Ba chữ đã đúng thứ tự.':'SAO'.startsWith(word)?'Tiếp theo là '+ 'SAO'[word.length]:'Chưa đúng thứ tự. Bấm Xóa để sửa.')
+   }
+   board.querySelectorAll('button').forEach(b=>b.onclick=()=>useKey(b.textContent))
+   useKey('Xóa')
+ }else if(j===2){
+   const target=['Bé vẽ cá.','Quầy Bánh Sao','Sữa và táo'][round%3]
+   board.innerHTML=`<label>Gõ câu <b>${target}</b><input autocomplete="off" aria-label="Gõ câu"></label>${round%3===0?'Telex có sẵn cho câu này. Gõ Bes vex cas. hoặc dùng bộ gõ của máy.':''}`+btn('Câu khác',`play(2,this,${round+1})`)
+   const input=board.querySelector('input')
+   input.focus()
+   input.oninput=e=>{
+     if(e.isComposing)return
+     if(round%3===0&&e.data&&input.selectionStart===input.value.length){
+       const converted=input.value.replace(/\bBes$/,'Bé').replace(/\bvex$/,'vẽ').replace(/\bcas$/,'cá')
+       if(converted!==input.value)input.value=converted
+     }
+     say(input.value.normalize('NFC')===target?'Chính xác! Chữ hoa, dấu và khoảng trắng đều khớp.':'Kiểm tra chữ hoa, dấu và khoảng trắng.')
+   }
+ }else if(j===3){
+   const [q,ok,no,why]=questions[round%questions.length]
+   board.innerHTML='<p>'+q+'</p>'+(round%2?[ok,no]:[no,ok]).map(t=>'<button>'+t+'</button>').join('')+btn('Câu khác',`play(3,this,${round+1})`)
+   board.querySelectorAll('button:not([onclick])').forEach(b=>b.onclick=()=>say((b.textContent===ok?'Đúng rồi! ':'Em thử lại nhé. ')+why))
+ }else if(j===4){
+   board.innerHTML='Mỗi hộp sữa giá 10.000 đồng. Đổi số lượng từ 2 lên 3 nhé!<label>Số hộp <input type="number" value="2" min="0" max="99" required></label>'
+   const q=board.querySelector('input')
+   q.oninput=()=>say(q.checkValidity()?q.value+' × 10.000 = '+(q.value*10000).toLocaleString('vi-VN')+' đồng. Đơn giá vẫn như cũ.':'Nhập số nguyên từ 0 đến 99.')
+   q.oninput()
+ }else{
+   const v=votes.slice(0,state.age?5:3)
+   board.innerHTML='Thêm phiếu và xem món nào dẫn đầu.'+v.map((x,k)=>`<div><button>+ ${goods[k]}</button> <span></span><div class="bar"></div></div>`).join('')
+   function draw(){
+     const high=Math.max(...v),leaders=goods.filter((_,k)=>v[k]===high)
+     board.querySelectorAll('button').forEach((b,k)=>{
+       b.nextElementSibling.textContent=v[k]+' phiếu'
+       b.parentNode.lastElementChild.style.width=100*v[k]/high+'%'
+       b.onclick=()=>{v[k]++;draw()}
+     })
+     say((leaders.length>1?'Hòa • ':'Dẫn đầu • ')+leaders.join(', ')+' có số phiếu cao nhất ('+high+').')
+   }
+   draw()
+ }
+}
+
+const $=s=>document.querySelector(s)
+const btn=(label,action,k='',cls='',attr='')=>`<button class="${cls}" onclick="${action}" ${attr}>${icon(k)}${label}</button>`
+const link=(path,label,open=false)=>single?'':`<a href="${path}" ${open?'target="_blank" rel="noopener"':'download'}>${icon(open?'doc':'download')}${label}</a>`
+const num=i=>String(i+1).padStart(2,'0')
+const group=()=>state.age?'Creator':'Explorer'
+const stages=['Đảo máy tính','Thành phố ngôn từ','Vương quốc con số','Xưởng sáng tạo','Sân khấu tài năng']
+const stage=i=>i===11?4:Math.floor(i/3)
+const goPage=(text,p,k='',cls='')=>btn(text,`render('${p}')`,k,cls)
+const mapBtn=()=>goPage('Xem lộ trình','map','map')
+const labBtn=()=>goPage('Phòng luyện tập','lab','game')
+const backHome=()=>goPage('Về trang đầu','home','back')
+const robot=()=>$('#robot').innerHTML
+const limit='Bản HTML rời dùng để học và luyện tập. Mở index.html trong bộ ZIP đã giải nén để dùng các tệp Office, PDF, ảnh và tài liệu gia đình.'
+let presenting=false,page='home',whole=false
+function ageSelect(){
+ return `<select aria-label="Mức nhiệm vụ" onchange="state.age=this.selectedIndex;if(page==='teacher')state.i=document.getElementById('pick').selectedIndex;else save();render(page,'age')" id="age"><option>Explorer · 8–9 tuổi</option><option ${state.age?'selected':''}>Creator · 10–12 tuổi</option></select>`
+}
+function progress(){
+ return `<div class="row"><b>Tiến độ của em</b><strong>${state.done.length}/12 buổi</strong></div><progress aria-label="Tiến độ tự đánh dấu" max="12" value="${state.done.length}"></progress>`
+}
+function home(){
+ const {i,step,started}=state
+ return `<section class="hero">
+ <div><b class="tag">${icon('star')} Hội chợ tuổi thơ</b>
+ <h1>Em làm chủ máy tính</h1><span>12 buổi cùng <strong>thầy Lương Mai Sao</strong></span></div>
+ <div class="sky"><i>✦</i>${robot()}<i>✦</i></div></section>
+ <div class="layout"><article class="card start">
+ <div class="row"><b class="tag">${icon(symbols[i])} Buổi ${num(i)}</b> <b>${stages[stage(i)]}</b></div>
+ <div class="preview"><div><h2>${data[i][0]}</h2><div>${icon('folder')} ${products[i]}</div></div>${i===0?picture():''}</div>
+ <p class="first"><b>Bước ${step+1}</b> ${instruction(i,step)}</p>
+ ${btn((started?'Tiếp tục':'Bắt đầu')+' buổi '+(i+1)+icon('next'),'move(state.i,state.step)','','primary launch')}
+ </article><aside class="card tools">${progress()}<label>Mức nhiệm vụ ${ageSelect()}</label><div class="shortcuts">${mapBtn()}${labBtn()}</div></aside></div>
+ <div class="row bottom">${guest?btn('Rời phiên máy chung','location.reload()'):btn('Học trên máy chung · Không lưu','shared()','user','plain')}
+ ${guest?'':btn('Đặt lại tiến độ','reset()','','plain')}</div>`
+}
+function route(){
+ return backHome()+`<h1>Lộ trình của em</h1>${progress()}<div class="route">`+stages.map((name,k)=>`<section class="card"><b>Chặng ${k+1}</b><h2>${name}</h2>${data.map((r,j)=>stage(j)!==k?'':btn(`<span>${num(j)} · ${r[0]}<small>${j===state.i?'→ Đang chọn · ':''}${state.done.includes(j)?'✓ Đã đánh dấu':'○ Chưa đánh dấu'}</small></span>`,`move(${j},${j===state.i?state.step:0})`,symbols[j],'stop',j===state.i?'aria-current="step"':'')).join('')}</section>`).join('')+'</div>'
+}
+function fileFor(i){
+ const n=state.age?5:3
+ return ['', 'Thu.txt','','Gioi-thieu.docx','Thiep.docx','Lich.docx',...Array(3).fill('Bang-gia-'+n+'.xlsx'),'Ke-chuyen-'+n+'.pptx','Ap-phich.pptx',''][i]
+}
+function instruction(i,s){
+ if(i===5&&state.age&&s<2)return ['Trong Word chọn Chèn → Bảng. Tạo 3 cột và 5 hàng gồm một hàng tiêu đề và bốn ca.','Ghi Ca, Việc và Bạn. Dùng Tab sang ô kế. Điền bốn ca và dùng biệt danh.'][s]
+ if(i===8&&s<2)return s?'Chọn A1 đến B'+(state.age?6:4)+'. Chọn Chèn → Biểu đồ cột → Cột nhóm.':'Mở trang Phieu. Nhập lượt chọn theo thứ tự '+votes.slice(0,state.age?5:3).join(', ')+'.'
+ if(i===7||i===8)if(!s)return 'Mở lại Bang-gia.xlsx đã lưu. '+data[i][2]
+ return data[i][s+2]
+}
+function stepCard(s){
+ const {i}=state,j=embedded[i+'-'+s]
+ return `<article class="card step"><div class="directions">
+ <b class="tag">Bước ${s+1} / 3</b><h2 ${whole?'':'id="current-step" tabindex="-1"'}>${instruction(i,s)}</h2>
+ <p class="correct">${icon('check')} ${checks[i][s]}</p>
+ <details><summary>Gợi ý của Robot Sao</summary>${data[i][5]}</details>
+ ${j===undefined?'':`<div class="practice">${gameButton(j)}<div class="game"></div></div>`}</div>
+ <div class="example"><b>Ví dụ mô phỏng</b><div>${example(i,s)}</div></div></article>`
+}
+function lesson(){
+ const {i,step,done,age}=state,d=data[i],file=fileFor(i),again=i===7||i===8
+ return `<div class="row toolbar">${presenting?goPage('Thoát trình chiếu','teacher','back')+'← → chuyển bước · Esc thoát':mapBtn()+ageSelect()+labBtn()}</div>
+ <div class="row title"><div><b>Buổi ${num(i)} · ${stages[stage(i)]}</b><h1>${d[0]}</h1></div>${robot()}</div>
+ <p class="question">${d[1]}</p>
+ <div class="row"><strong>${icon('folder')} ${products[i]} · ${i<2?'Tam / ':''}${d[11]}</strong>
+ ${presenting?'':btn(whole?'Xem từng bước':'Xem toàn bài','whole=!whole;render(page)')}</div>
+ <p class="task"><b>${group()}</b> · ${d[6+age]}${[6,8].includes(i)?" Xem dữ liệu ở trang The bai.":""}</p>
+ ${file&&!presenting&&!single?(again?'<details><summary>Mở lại bảng đã lưu từ buổi trước</summary>Chỉ tải nếu cần làm lại. Lưu với tên khác để giữ bài cũ. '+link('Tap/'+file,'Bản trống dự phòng')+'</details>':link('Tap/'+file,'Tải bài tập · '+file)):''}
+ ${whole?[0,1,2].map(stepCard).join(''):stepCard(step)}
+ ${whole?'':`<div class="row">${btn('Bước trước',`move(${i},${step-1})`,'back','',step?'':'disabled')}${step<2?btn('Bước tiếp'+icon('next'),`move(${i},${step+1})`,'','primary'):btn('Tự kiểm tra',"document.getElementById('review').focus()",'check','primary')}</div>`}
+ <section class="card review"><h2 id="review" tabindex="-1">Em tự kiểm tra</h2>${d[8]}
+ <details><summary>Đối chiếu đáp án mẫu</summary>${d[10]} ${file?link('Mau/'+file,'Tải mẫu '+file):''}</details>
+ <p>Ở nhà · ${d[9]}</p>
+ ${presenting?'':btn(done.includes(i)?'Bỏ dấu hoàn thành':'Em đã làm xong','mark()','check','primary','id="mark"')+'<p>Dấu của em chỉ để nhớ bài, không phải điểm hay chứng nhận. Web không đọc tệp trên máy.</p>'+progress()}</section>
+ <div class="row">${btn('Bài trước',`move(${i-1})`,'back','',i?'':'disabled')}${presenting?'':mapBtn()}${btn((i===11?'Tổng kết':'Bài tiếp')+icon('next'),`move(${i+1})`,'','primary')}</div>`
+}
+function summary(){
+ const missing=data.map((d,i)=>state.done.includes(i)?'':btn(num(i)+' · '+d[0],`move(${i})`,symbols[i])).join('')
+ return `<h1>Tổng kết hội chợ</h1><div class="card">${progress()}<h2>Bốn sản phẩm của em</h2>${example(11,0)}<h2>${missing?'Buổi chưa đánh dấu':'Đủ 12 dấu! Em muốn ôn bài nào?'}</h2><div class="actions">${missing||mapBtn()}</div>${backHome()}</div>`
+}
+function lab(){
+ return backHome()+`<h1>Phòng luyện tập</h1>${ageSelect()}<section class="card practice"><div class="grid">${games.map((_,j)=>gameButton(j)).join('')}</div><div class="game"></div></section>`
+}
+function teacher(){
+ return `<h1>Góc giáo viên</h1><section class="card"><h2>Trình chiếu từng bước</h2><div class="actions">${ageSelect()}<select aria-label="Buổi trình chiếu" id="pick">${data.map((d,j)=>`<option ${state.i===j?'selected':''}>${num(j)} · ${d[0]}</option>`).join('')}</select>
+ ${btn('Trình chiếu',"startShow()",'slide','primary')}</div>
+ <p>Dùng ← và → để chuyển bước. Nhấn Esc để thoát. Trình chiếu không ghi vào tiến độ học sinh.</p></section>
+ ${single?limit:`<section class="card"><h2>Hồ sơ lớp học</h2>Chép riêng thư mục Tap cho mỗi em. Dùng dữ liệu giả định. Đánh giá qua quan sát và giữ riêng hồ sơ từng em.
+ <div class="actions">${['Giao-an.docx','Giao-vien.pdf','Danh-gia.xlsx','Hoc-sinh.pdf','Ho-chieu.pdf','Chung-nhan.pdf','Robot-Sao.png'].map(f=>link(f,f)).join('')}</div>
+ <h2>Slide và đáp án · ${group()}</h2>${data.map((d,j)=>`<details><summary>${num(j)} · ${d[0]}</summary>${d[10]}<div class="actions">${link('B'+num(j)+'.pptx','Slide '+num(j))}${fileFor(j)?link('Mau/'+fileFor(j),'Đáp án '+fileFor(j)):''}</div></details>`).join('')}</section>`}`
+}
+function parents(){
+ return '<h1>Góc phụ huynh</h1><div class="parents">'+['Hoc-phi','Phu-huynh'].map((f,j)=>`<section class="card">${icon(j?'heart':'doc')}<h2>${j?'Đồng hành cùng con':'Trước đăng ký'}</h2><p>${j?'Theo dõi từng chặng và cùng con xem lại sản phẩm. Điền xong, hãy in ngay vì trang không tự lưu.':'Tìm hiểu học phí, thời lượng, dụng cụ và những điều cần thống nhất trước khi vào lớp.'}</p><div class="actions">${single?f+' · Xem trong bộ ZIP':link(f+'.html','Mở HTML',true)+link(f+'.pdf','Tải PDF')}</div></section>`).join('')+'</div>'
+}
+let previous
+function startShow(){
+ state={...state,i:$('#pick').selectedIndex,step:0}
+ render('show')
+}
+function render(p,focus){
+ useKey=null
+ if((page==='teacher'||presenting)&&!['teacher','show'].includes(p))state=previous
+ if(p==='teacher'&&page!=='teacher'&&!presenting){previous=state;state={...state}}
+ presenting=p==='show'
+ if(p!=='lesson')whole=false
+ page=p
+ document.body.className=p
+ $('nav').innerHTML=['Học sinh','Giáo viên','Phụ huynh'].map((x,j)=>{
+   const dest=['home','teacher','parents'][j]
+   return btn(x,`render('${dest}')`,['user','slide','heart'][j],'',([ 'teacher','parents'].includes(p)?p:'home')===dest?'aria-current="page"':'')
+ }).join('')
+ $('#notice').textContent=guest?'Máy chung · Không lưu. Tải lại để trở về phiên trước.':warning
+ $('main').innerHTML=({home,lesson,map:route,lab,teacher,parents,show:lesson,summary})[p]()
+ $('footer').textContent=(single?limit+' ':'')+'Sao Kids · V1.2-web · '+(guest?'Phiên tạm thời':'Tiến độ tự đánh dấu trên trình duyệt này')
+ $('#live').textContent=state.done.length+'/12 buổi đã đánh dấu'
+ const target=focus?$('#'+focus):$('h1')
+ if(!focus){target.tabIndex=-1;window.scrollTo(0,0)}
+ target.focus({preventScroll:!focus})
+ if(focus==='current-step')$('.step').scrollIntoView({block:'start'})
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
+ if(e.key==='Escape')return render(presenting?'teacher':'home')
+ if(e.target.closest('input,textarea,select,[contenteditable]'))return
+ if(useKey&&(/^[a-z]$/i.test(e.key)||e.key==='Backspace')){
+   e.preventDefault();useKey(e.key==='Backspace'?'Xóa':e.key.toUpperCase())
+ }
+ if(!presenting||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ const pos=state.i*3+state.step+(e.key==='ArrowRight'?1:-1)
+ if(pos>=0&&pos<36)move(Math.floor(pos/3),pos%3)
+})
+readProgress()
+render('home')
+
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[download]')
+ if(!a||single)return
+ const path=a.getAttribute('href')
+ if(!downloads[path])return
+ e.preventDefault()
+ const copy=document.createElement('a')
+ copy.download=path.split('/').pop()
+ copy.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(downloads[path]),c=>c.charCodeAt(0))],{type:'application/octet-stream'}))
+ copy.click()
+ setTimeout(()=>URL.revokeObjectURL(copy.href),30000)
+})
+
+</script></body></html>

@@ -3,7 +3,7 @@ const fresh=()=>({version:2,age:0,i:0,step:0,done:[],started:false})
 let state=fresh(), guest=false, warning='', canSave=true
 const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
 function save(){
-  if(guest||!canSave)return
+  if(guest||presenting||!canSave)return
   try{localStorage.setItem(storageKey,JSON.stringify(state))}
   catch{temporary()}
 }
@@ -39,9 +39,10 @@ function readProgress(){
 function move(i,step=0){
   if(i===12)return render('summary')
   if(!valid(i,12)||!valid(step,3))return
+  const same=(page==="lesson"||presenting)&&state.i===i&&state.step!==step
   Object.assign(state,{i,step,started:true})
   save()
-  render(presenting?'show':'lesson')
+  render(presenting?'show':'lesson',same&&!presenting?'current-step':null)
 }
 function mark(){
   const {i,done}=state
