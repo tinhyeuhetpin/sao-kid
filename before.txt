@@ -1,0 +1,10 @@
+390 567
+[0, [7], 0]
+next 0
+{'x': 25, 'y': 1509.375, 'width': 27.359375, 'height': 38.796875}
+['done.includes is not a function']
+1366 509
+[0, [7], 0]
+next 0
+{'x': 221, 'y': 1480.25, 'width': 74.078125, 'height': 41.890625}
+['done.includes is not a function']
