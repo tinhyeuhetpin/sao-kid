@@ -40,3 +40,9 @@ Bản 1.1 bổ sung hai bộ gia đình, sửa tải lại bảng trống B08–
 - e910552 · Tách nguồn, ghép qua vị trí chèn rõ ràng, giữ bai.txt, thêm hai phông OFL, lộ trình năm chặng, học từng bước, ví dụ, sáu hoạt động, trình chiếu và hai bộ gia đình. Sửa lỗi bố cục góc phụ huynh và hành vi tải PDF cục bộ sau tự kiểm.
 - 10f3650 · Tự động hóa kiểm thử, chụp ảnh và đóng gói. Hai lượt cuối đạt 168 tổ hợp mỗi lượt. Bản giải nén trong đường dẫn có dấu và khoảng trắng giữ đủ 96 slide và khớp 47 mã băm. Xem QA.md để biết phạm vi và giới hạn.
 - Chỉ thay phần web và hướng dẫn liên quan. Không tái tạo tài liệu gia đình, chưa thử lớp, chưa làm KIDS-014, KIDS-015, KIDS-016. Không merge, push hoặc triển khai công khai.
+
+## 28/12/2026 · WEB-002/00 · Hồ sơ nghiên cứu
+
+Kế thừa JOURNAL.md từ nhóm đánh giá tại 7b1e1fe. Báo cáo ghi 168 tổ hợp và khảo sát 144 trạng thái, mất bước khi đổi bài và lộ tiến độ thử khi chiếu. Lần đẩy trước của nhóm nghiên cứu bị từ chối. Chưa có bằng chứng lớp thật.
+
+Lần này đã kiểm tra origin, main trùng SHA nghiên cứu, cây làm việc sạch, không có AGENTS.md. Nạp nguyên nội dung docs/WEB-002 từ ZIP vào nhánh docs/sao-kids-web-002-review, đối chiếu từng blob. Không thay mã ứng dụng. Mốc xác nhận từ xa ghi trong mục tiếp theo sau khi kiểm SHA.
