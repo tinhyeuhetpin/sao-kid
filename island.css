@@ -1,0 +1,37 @@
+button[aria-pressed=true]{color:white;background:#105bc4}
+.modes,.switch,.zones{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map .wrap{max-width:1360px}
+.map header{margin-bottom:16px}
+.intro h1{font-size:42px}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:18px;align-items:start}
+.isle{position:relative;aspect-ratio:1672/941;border-radius:26px;box-shadow:0 5px 0 #b8dbed;background:#93e0ef;overflow:hidden}
+.isle img{display:block;width:100%;height:100%;position:absolute;object-fit:cover}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:3px solid white;border-radius:32px;box-shadow:0 4px 0 #17365966,0 6px 16px #14385b66;color:#123460;white-space:nowrap;padding:8px 14px}
+.pin[aria-current],.zone[aria-current]{background:#ffda60;color:#533200;border-color:white;box-shadow:0 3px 0 #b57512,0 5px 18px #12346055}
+.pin:focus-visible{outline-color:#123460;box-shadow:0 0 0 8px white}
+.stops{margin:0;padding:18px}
+.stops h2{margin:2px 0 12px}
+.destination{display:flex;width:100%;text-align:left;justify-content:flex-start;margin:8px 0;padding:11px;background:#f4faff}
+.destination[aria-current]{border:2px solid #105bc4;background:#e5f2ff}
+.destination small{display:block;font-weight:400;line-height:1.45;margin-top:3px}
+.destination .icon{width:32px;height:32px;color:#006d67}
+.recent{padding:10px 14px;margin-top:14px;background:#dcf8f0;border-radius:14px;font-size:16px}
+.bloom{color:#864000;font-size:15px}
+.zones{display:none}
+@media(prefers-reduced-motion:no-preference){.stops,.bloom{animation:land .25s ease-out}}
+@keyframes land{from{opacity:.5;transform:translateY(5px)}}
+@media(max-width:1100px){
+ .atlas{grid-template-columns:1fr}.stops{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stops h2{margin:0}.destination{flex:1 1 190px}.recent{width:100%;margin:0}
+}
+@media(max-width:800px){
+ .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.zone{font-size:15px;padding:6px;flex-wrap:wrap;gap:2px}
+ .isle{height:174px;aspect-ratio:auto;border-radius:18px}.isle img{width:228%;height:228%;left:calc(-1.28 * var(--cx));top:calc(-1.28 * var(--cy));object-position:var(--cx) var(--cy)}
+ .atlas{gap:10px}.pin{display:none}.intro h1{font-size:31px}.intro b{font-size:14px}
+ .stops{padding:12px}.destination{margin:0;padding:8px}.switch button,.modes button{font-size:15px;padding:8px}
+ .switch .primary{width:100%}.switch>.modes{flex:1;justify-content:end}.switch .plain{padding:5px}
+}
+@media(max-width:600px){.destination{flex-basis:100%}.map .switch>:first-child{display:none}.switch>.modes{justify-content:center}.modes button{flex:1}.intro{margin-bottom:6px}.map .intro h1{font-size:28px}.map .intro b{font-size:13px}}
+nav button{min-height:48px}
+@media(max-width:760px){.shortcuts button{flex:1 1 135px}.shortcuts button:last-child{flex-basis:100%}}
+@media(max-width:800px){.zones{grid-template-columns:repeat(6,1fr)}.zone{grid-column:span 2}.zone:nth-child(n+4){grid-column:span 3}.isle{height:150px}.stops h2{font-size:23px}}
+#region:focus-visible{outline:2px dashed #105bc4;border-radius:5px}

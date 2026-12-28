@@ -1,5 +1,5 @@
 const storageKey='saokids2'
-const fresh=()=>({version:3,stepsByLesson:Array(12).fill(0),age:0,i:0,step:0,done:[],started:false})
+const fresh=()=>({version:3,island:false,stepsByLesson:Array(12).fill(0),age:0,i:0,step:0,done:[],started:false})
 let state=fresh(), guest=false, warning='', canSave=true
 const valid=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
 function save(){
@@ -32,6 +32,7 @@ function readProgress(){
       if(![2,3].includes(obj.version)||!valid(obj.i,12)||!valid(obj.step,3)||!valid(obj.age,2)||typeof obj.started!=='boolean')throw Error()
       state={...fresh(),i:obj.i,age:obj.age,step:obj.step,started:obj.started,done}
       if(obj.version===3){
+        state.island=obj.island===true
         const steps=obj.stepsByLesson
         if(!Array.isArray(steps)||steps.length!==12||!steps.every(n=>valid(n,3)))warning='Một số bước bị lỗi. Em vẫn còn các dấu đã lưu.'
         else state.stepsByLesson=steps.slice()

@@ -29,12 +29,12 @@ function home(){
  <div class="preview"><div><h2>${data[i][0]}</h2><div>${icon('folder')} ${products[i]}</div></div>${i===0?picture():''}</div>
  <p class="first"><b>Bước ${step+1}</b> ${instruction(i,step)}</p>
  ${btn((started?'Tiếp tục':'Bắt đầu')+' buổi '+(i+1)+icon('next'),'move(state.i,state.step)','','primary launch')}
- </article><aside class="card tools">${progress()}<label>Mức nhiệm vụ ${ageSelect()}</label><div class="shortcuts">${mapBtn()}${labBtn()}</div></aside></div>
+ </article><aside class="card tools">${progress()}<label>Mức nhiệm vụ ${ageSelect()}</label><div class="shortcuts">${mapBtn()}${btn('Khám phá đảo','chooseMode(true)','map')}${labBtn()}</div></aside></div>
  <div class="row bottom">${guest?btn('Rời phiên máy chung','location.reload()'):btn('Học trên máy chung · Không lưu','shared()','user','plain')}
  ${guest?'':btn('Đặt lại tiến độ','reset()','','plain')}</div>`
 }
-function route(){
- return backHome()+`<h1>Lộ trình của em</h1>${progress()}<div class="route">`+stages.map((name,k)=>`<section class="card"><b>Chặng ${k+1}</b><h2>${name}</h2>${data.map((r,j)=>stage(j)!==k?'':btn(`<span>${num(j)} · ${r[0]}<small>${j===state.i?'→ Đang chọn · ':''}${state.done.includes(j)?'✓ Đã đánh dấu':'○ Chưa đánh dấu'}</small></span>`,`move(${j})`,symbols[j],'stop',j===state.i?'aria-current="step"':'')).join('')}</section>`).join('')+'</div>'
+function listRoute(){
+ return `<h1>Lộ trình của em</h1>${progress()}<div class="route">`+stages.map((name,k)=>`<section class="card"><b>Chặng ${k+1}</b><h2>${name}</h2>${data.map((r,j)=>stage(j)!==k?'':btn(`<span>${num(j)} · ${r[0]}<small>${j===state.i?'→ Đang chọn · ':''}${state.done.includes(j)?'✓ Đã đánh dấu':'○ Chưa đánh dấu'}</small></span>`,`move(${j})`,symbols[j],'stop',j===state.i?'aria-current="step"':'')).join('')}</section>`).join('')+'</div>'
 }
 function fileFor(i){
  const n=state.age?5:3

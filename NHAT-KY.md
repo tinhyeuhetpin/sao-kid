@@ -50,3 +50,7 @@ Lần này đã kiểm tra origin, main trùng SHA nghiên cứu, cây làm vi�
 ## 28/12/2026 · WEB-002A · Nhớ bước từng buổi và tách tổng kết máy chiếu
 
 Đã xác minh 00 trên docs/sao-kids-web-002-review tại 4781baae213088f4fd556154c77459bf2f0d7341. Trước sửa, test_a.py tái hiện B08 về bước 1 và tổng kết hiện 2/12. Sau sửa, cùng thao tác về đúng bước 2, tổng kết riêng, phím mũi tên và Esc hoạt động, bản lưu không đổi. Đã thử thêm chuyển trước/sau, tải lại, làm lại giữ dấu và nhập phiên bản 2. Sửa tọa độ B07, ví dụ và gợi ý B08. Đóng gói thử khớp 47 tệp, 96 slide. Ảnh before/after trong docs/WEB-002. Đây là thử nghiệm Chromium offline, chưa có lớp thật.
+
+## 28/12/2026 · WEB-002B · Đảo Hội Chợ và danh sách song song
+
+SHA A từ xa đã khớp 8a869db8c6cff25fba62cf450ef186ff7f7ba7ee. Dùng nguyên ảnh được giao, nút HTML theo tỷ lệ, năm vùng cắt bằng CSS và 12 SVG. Danh sách mặc định, có thể đổi và lưu lựa chọn. test_b.py đạt 5 khu và 12 bài ở từng khổ 390×844 và 1366×768, phím Enter, focus, giảm chuyển động và tải lại hai chế độ. Đã xem ảnh và chia lại hàng nút trên màn hẹp, thu gọn cảnh di động. Chưa đo tốc độ tìm bài của học sinh.

@@ -15,7 +15,7 @@ const paths={
  check:'M4 12l5 5L20 6',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
  star:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z'}
 const icon=k=>k?`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`:''
-const symbols='mouse keys folder doc doc table table table chart slide slide mic'.split(' ')
+
 const products=['Biển hiệu cho quầy bánh','Lá thư tiếng Việt','Thư mục của em','Lời giới thiệu quầy','Thiệp mời hội chợ','Lịch trực Word và PDF','Bảng giá tự tính','Bảng tiết kiệm','Biểu đồ phiếu bầu','Bài trình chiếu','Áp phích PNG','Bộ bốn sản phẩm']
 const checks=[
  ['Em thấy công cụ hình bầu dục được chọn.','Màu nằm gọn trong đường viền.','Mở lại tranh, em thấy ít nhất hai vùng màu.'],
