@@ -2,6 +2,17 @@
 
 Thầy Lương Mai Sao · V1.2-web · 28/12/2026
 
+## Tệp bàn giao
+
+- [Bản offline đầy đủ](ban-giao/Sao-Kids-Web-1.2.zip) · [HTML rời](ban-giao/Sao-Kids-Web-1.2.html)
+- [Mã nguồn V1.2](ban-giao/Sao-Kids-Web-1.2-source.zip) · [Hồ sơ QA](ban-giao/Sao-Kids-Web-1.2-QA.zip)
+- [Ảnh so sánh điện thoại](Anh/390-truoc-sau.png) · [Ảnh so sánh máy tính](Anh/1366-truoc-sau.png) · [Toàn bộ ảnh](Anh/)
+- [Gói tiếp nhận V1.1](ban-giao/Sao-Kids-Codex.zip) · [SHA-256 các bản bàn giao](ban-giao/SHA256SUMS.txt)
+
+Trên GitHub, mở tệp cần lấy rồi chọn **Download raw file** để tải đúng bản gốc.
+
+## Cách sử dụng
+
 Giải nén Sao-Kids-Web-1.2.zip vào thư mục riêng. Mở index.html bằng Chrome. Không tách index.html khỏi downloads.js, Robot-Sao.png, fonts, Tap, Mau và các học liệu còn lại. Không cần mạng hoặc máy chủ. Xem BAT-DAU.txt để chuẩn bị lớp.
 
 - Học sinh chọn mức Explorer hoặc Creator rồi bắt đầu. Xem lộ trình để chọn buổi bất kỳ. Dùng trình duyệt và đường dẫn cũ khi muốn học tiếp. Trình duyệt có thể tách bộ nhớ giữa các tệp file:// nên khi chuyển thư mục hoặc máy có thể không thấy tiến độ trước.

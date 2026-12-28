@@ -1,0 +1,5 @@
+hoc-lieu/** -text
+ban-giao/** -text
+*.sha256 -text
+*.png binary
+*.zip binary
